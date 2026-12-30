@@ -1,0 +1,18 @@
+{
+  "name": "console-fallback",
+  "description": "In-game console route for an already-loaded save (fallback only). WARNING: iroll20s disables achievements for this save; prefer the edited save 'MaxLevel Normal' which keeps achievements enabled.",
+  "steps": [
+    { "action": "log", "message": "Focusing game and opening console..." },
+    { "action": "focus", "process": "PillarsOfEternity" },
+    { "action": "sleep", "ms": 1000 },
+    { "action": "open_console" },
+    { "action": "console", "command": "iroll20s" },
+    { "action": "console", "command": "Difficulty 1" },
+    { "action": "console", "command": "AddExperienceToLevel 12" },
+    { "action": "console", "command": "HealParty" },
+    { "action": "screenshot", "path": "../../scenes/console-commands.png", "process": "PillarsOfEternity" },
+    { "action": "close_console" },
+    { "action": "sleep", "ms": 500 },
+    { "action": "screenshot", "path": "../../scenes/console-after.png", "process": "PillarsOfEternity" }
+  ]
+}

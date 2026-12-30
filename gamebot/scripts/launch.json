@@ -1,0 +1,13 @@
+{
+  "name": "launch",
+  "description": "Launch Pillars of Eternity directly (Steam client must be running), wait for its window, capture the first scene. First launch can take ~60-90 s to reach the main menu on this machine.",
+  "steps": [
+    { "action": "log", "message": "Launching Pillars of Eternity..." },
+    { "action": "launch", "path": "C:\\Users\\kawai\\AppData\\Local\\Programs\\Steam\\steamapps\\common\\Pillars of Eternity\\PillarsOfEternity.exe" },
+    { "action": "wait_window", "process": "PillarsOfEternity", "timeout_ms": 60000 },
+    { "action": "sleep", "ms": 60000 },
+    { "action": "focus", "process": "PillarsOfEternity" },
+    { "action": "sleep", "ms": 1000 },
+    { "action": "screenshot", "path": "../../scenes/01-launch.png", "process": "PillarsOfEternity" }
+  ]
+}
