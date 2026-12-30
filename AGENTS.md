@@ -27,6 +27,9 @@ Start by reading:
   complete).
 - Active party (slots 0–5): **Kusanagi, Aloth, Durance, Grieving Mother,
   Sagani (+ Itumaak), Pallegina**. All are Level 12.
+- Maxed using characters (requested set): **Kusanagi, Aloth, Durance,
+  Grieving Mother, Sagani, Pallegina** — all Level 12 / 66,000 XP, no pending
+  level-ups.
 - Stored at Caed Nua (also Level 12): Hiravias, Kana, Edér.
 - Achievements enabled (`m_disableAchievements = 0`, `CheatsEnabled = 0`); no
   console cheats (`iroll20s`) were used.
