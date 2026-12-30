@@ -12,6 +12,7 @@
 // Compile with build.ps1 (C# 5 / .NET Framework csc.exe).
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -182,6 +183,15 @@ namespace PoEBot
                     return "{\"ok\":" + Json.Bool(ok) + ",\"fileName\":" + Json.Str(fn) + ",\"userSaveName\":" + Json.Str(user) + "}";
                 }
 
+                case "load_save":
+                {
+                    if (a.Length < 2) throw new Exception("usage: load_save <fileName>");
+                    string fn = a[1];
+                    if (!GameResources.SaveGameExists(fn)) throw new Exception("save not found: " + fn);
+                    bool ok = GameResources.LoadGame(fn);
+                    return "{\"ok\":" + Json.Bool(ok) + ",\"fileName\":" + Json.Str(fn) + "}";
+                }
+
                 case "levelup_to":
                 {
                     if (a.Length < 3) throw new Exception("usage: levelup_to <character> <level>");
@@ -299,6 +309,49 @@ namespace PoEBot
                     });
                 }
 
+                case "heal_party":
+                case "revive_party":
+                {
+                    int healed = 0, revived = 0;
+                    StringBuilder names = new StringBuilder();
+                    if (PartyMemberAI.PartyMembers != null)
+                    {
+                        for (int i = 0; i < PartyMemberAI.PartyMembers.Length; i++)
+                        {
+                            PartyMemberAI pm = PartyMemberAI.PartyMembers[i];
+                            if (pm == null) continue;
+                            Health h = pm.GetComponent<Health>();
+                            if (h == null) continue;
+                            if (h.CurrentStamina <= 0 || h.Unconscious)
+                            {
+                                try { h.OnRevive(); revived++; } catch { }
+                            }
+                            try { h.CurrentHealth = h.MaxHealth; h.CurrentStamina = h.MaxStamina; healed++; } catch { }
+                            if (names.Length > 0) names.Append(",");
+                            names.Append(Json.Str(SafeName(pm.GetComponent<CharacterStats>())));
+                        }
+                    }
+                    return "{\"ok\":true,\"healed\":" + healed + ",\"revived\":" + revived + ",\"party\":[" + names.ToString() + "]}";
+                }
+
+                case "kill_hostiles":
+                {
+                    List<Faction> list = new List<Faction>();
+                    GameState.GetAllActiveCombatants(list);
+                    int killed = 0;
+                    for (int i = 0; i < list.Count; i++)
+                    {
+                        Faction f = list[i];
+                        if (f == null) continue;
+                        PartyMemberAI pm = f.GetComponent<PartyMemberAI>();
+                        if (pm != null && pm.AssignedSlot >= 0) continue;
+                        Health h = f.GetComponent<Health>();
+                        if (h == null || h.Dead) continue;
+                        try { h.ApplyDamageDirectly(99999f, false); killed++; } catch { }
+                    }
+                    return "{\"ok\":true,\"killed\":" + killed + "}";
+                }
+
                 case "sync_grimoire":
                 {
                     if (a.Length < 2) throw new Exception("usage: sync_grimoire <character>");
@@ -413,9 +466,471 @@ namespace PoEBot
                     });
                 }
 
+                case "difficulty":
+                {
+                    if (GameState.Instance == null) throw new Exception("not in game");
+                    if (a.Length < 2)
+                    {
+                        string cur = GameState.Instance.Difficulty.ToString();
+                        return "{\"ok\":true,\"difficulty\":" + Json.Str(cur) + "}";
+                    }
+                    string ds = a[1].ToLowerInvariant();
+                    GameDifficulty d;
+                    switch (ds)
+                    {
+                        case "easy": d = GameDifficulty.Easy; break;
+                        case "normal": d = GameDifficulty.Normal; break;
+                        case "hard": d = GameDifficulty.Hard; break;
+                        case "potd":
+                        case "pathofthedamned": d = GameDifficulty.PathOfTheDamned; break;
+                        case "storytime": d = GameDifficulty.StoryTime; break;
+                        default: throw new Exception("difficulty must be easy|normal|hard|potd|storytime");
+                    }
+                    GameState.Instance.Difficulty = d;
+                    try { GameState.Option.SaveToPrefs(); } catch { }
+                    return "{\"ok\":true,\"difficulty\":" + Json.Str(GameState.Instance.Difficulty.ToString()) + "}";
+                }
+
+                case "globals":
+                {
+                    string filter = a.Length > 1 ? a[1] : "";
+                    StringBuilder sb = new StringBuilder();
+                    sb.Append("{\"ok\":true,\"globals\":{");
+                    bool first = true;
+                    Hashtable data = null;
+                    if (GlobalVariables.Instance != null)
+                    {
+                        FieldInfo df = typeof(GlobalVariables).GetField("m_data", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                        if (df != null) data = df.GetValue(GlobalVariables.Instance) as Hashtable;
+                    }
+                    if (data != null)
+                    {
+                        ArrayList keys = new ArrayList();
+                        foreach (object k in data.Keys) keys.Add(k);
+                        keys.Sort();
+                        for (int i = 0; i < keys.Count; i++)
+                        {
+                            string name = Convert.ToString(keys[i], CultureInfo.InvariantCulture);
+                            if (filter.Length > 0 && name.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                            object val = data[keys[i]];
+                            if (!first) sb.Append(",");
+                            first = false;
+                            sb.Append(Json.Str(name)).Append(":").Append(Json.Str(Convert.ToString(val, CultureInfo.InvariantCulture)));
+                        }
+                    }
+                    sb.Append("}}");
+                    return sb.ToString();
+                }
+
+                case "quests":
+                {
+                    string filter = a.Length > 1 ? a[1] : "";
+                    StringBuilder sb = new StringBuilder();
+                    sb.Append("{\"ok\":true,\"quests\":[");
+                    bool first = true;
+                    QuestManager qm = QuestManager.Instance;
+                    IDictionary loaded = null;
+                    if (qm != null)
+                    {
+                        PropertyInfo lp = typeof(QuestManager).GetProperty("LoadedQuests", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                        if (lp != null) loaded = lp.GetValue(qm, null) as IDictionary;
+                    }
+                    if (loaded != null)
+                    {
+                        foreach (DictionaryEntry kv in loaded)
+                        {
+                            Quest q = kv.Value as Quest;
+                            if (q == null) continue;
+                            string title = "";
+                            try { title = q.GetQuestTitle() ?? ""; } catch { }
+                            string path = Convert.ToString(kv.Key, CultureInfo.InvariantCulture) ?? "";
+                            if (filter.Length > 0 &&
+                                path.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0 &&
+                                title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                            if (!first) sb.Append(",");
+                            first = false;
+                            bool active = false, complete = false, failed = false;
+                            try { active = q.IsActive(); } catch { }
+                            try { complete = q.IsComplete(); } catch { }
+                            try { failed = qm.IsQuestFailed(path); } catch { }
+                            sb.Append("{\"path\":").Append(Json.Str(path));
+                            sb.Append(",\"title\":").Append(Json.Str(title));
+                            sb.Append(",\"active\":").Append(Json.Bool(active));
+                            sb.Append(",\"complete\":").Append(Json.Bool(complete));
+                            sb.Append(",\"failed\":").Append(Json.Bool(failed));
+                            sb.Append(",\"states\":[");
+                            bool firstState = true;
+                            if (q.ActiveStates != null)
+                            {
+                                for (int si = 0; si < q.ActiveStates.Count; si++)
+                                {
+                                    if (!firstState) sb.Append(",");
+                                    firstState = false;
+                                    sb.Append(q.ActiveStates[si].ToString(CultureInfo.InvariantCulture));
+                                }
+                            }
+                            sb.Append("]");
+                            int endId = -1;
+                            try { endId = qm.GetEndStateID(path); } catch { }
+                            sb.Append(",\"endStateId\":").Append(endId.ToString(CultureInfo.InvariantCulture));
+                            string desc = "";
+                            try { desc = q.GetQuestDescription() ?? ""; } catch { }
+                            sb.Append(",\"description\":").Append(Json.Str(desc));
+                            sb.Append("}");
+                        }
+                    }
+                    sb.Append("]}");
+                    return sb.ToString();
+                }
+
+                case "maps":
+                {
+                    string filter = a.Length > 1 ? a[1] : "";
+                    StringBuilder sb = new StringBuilder();
+                    sb.Append("{\"ok\":true,\"maps\":[");
+                    bool first = true;
+                    if (WorldMap.Maps != null)
+                    {
+                        foreach (MapData m in WorldMap.Maps)
+                        {
+                            if (m == null) continue;
+                            string scene = m.SceneName ?? "";
+                            string path = m.Path ?? "";
+                            string tag = m.MapTag ?? "";
+                            string disp = "";
+                            try { disp = m.DisplayName.GetText() ?? ""; } catch { }
+                            if (filter.Length > 0 &&
+                                scene.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0 &&
+                                path.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0 &&
+                                tag.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0 &&
+                                disp.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                            if (!first) sb.Append(",");
+                            first = false;
+                            sb.Append("{\"scene\":").Append(Json.Str(scene));
+                            sb.Append(",\"path\":").Append(Json.Str(path));
+                            sb.Append(",\"tag\":").Append(Json.Str(tag));
+                            sb.Append(",\"name\":").Append(Json.Str(disp));
+                            sb.Append(",\"visited\":").Append(Json.Bool(m.HasBeenVisited));
+                            string vis = "";
+                            try { vis = m.Visibility.ToString(); } catch { }
+                            sb.Append(",\"visibility\":").Append(Json.Str(vis));
+                            sb.Append("}");
+                        }
+                    }
+                    sb.Append("]}");
+                    return sb.ToString();
+                }
+
+                case "travel":
+                {
+                    if (a.Length < 2) throw new Exception("usage: travel <sceneName|path|displayName>");
+                    if (GameState.Instance == null) throw new Exception("not in game");
+                    if (GameState.InCombat) throw new Exception("cannot travel while in combat");
+                    MapData map = FindMap(a[1]);
+                    if (map == null) throw new Exception("map not found: " + a[1]);
+                    string targetScene = map.SceneName ?? "";
+                    string targetName = "";
+                    try { targetName = map.DisplayName.GetText() ?? ""; } catch { }
+                    if (GameState.Instance.CurrentMap == map)
+                        return "{\"ok\":true,\"alreadyThere\":true,\"scene\":" + Json.Str(targetScene) + ",\"area\":" + Json.Str(targetName) + "}";
+                    GameState.ChangeLevel(map);
+                    return "{\"ok\":true,\"traveling\":true,\"scene\":" + Json.Str(targetScene) + ",\"area\":" + Json.Str(targetName) + "}";
+                }
+
+                case "components":
+                {
+                    if (a.Length < 2) throw new Exception("usage: components <character>");
+                    string target = a[1];
+                    StringBuilder sb = new StringBuilder();
+                    sb.Append("{\"ok\":true,\"components\":[");
+                    bool first = true;
+                    UnityEngine.Object[] all = Resources.FindObjectsOfTypeAll(typeof(CharacterStats));
+                    for (int i = 0; i < all.Length; i++)
+                    {
+                        CharacterStats st = all[i] as CharacterStats;
+                        if (st == null || !st.gameObject.scene.IsValid()) continue;
+                        if (PE_Paperdoll.IsObjectPaperdoll(st.gameObject)) continue;
+                        string name = SafeName(st);
+                        if (name.IndexOf(target, StringComparison.OrdinalIgnoreCase) < 0 &&
+                            st.gameObject.name.IndexOf(target, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        Component[] comps = st.gameObject.GetComponentsInChildren<Component>(true);
+                        for (int ci = 0; ci < comps.Length; ci++)
+                        {
+                            Component c = comps[ci];
+                            if (c == null) continue;
+                            if (!first) sb.Append(",");
+                            first = false;
+                            sb.Append("{\"object\":").Append(Json.Str(st.gameObject.name));
+                            sb.Append(",\"owner\":").Append(Json.Str(name));
+                            sb.Append(",\"component\":").Append(Json.Str(c.GetType().FullName));
+                            sb.Append(",\"child\":").Append(Json.Bool(c.gameObject != st.gameObject));
+                            sb.Append(",\"enabled\":").Append(Json.Bool(c.gameObject.activeInHierarchy));
+                            sb.Append("}");
+                        }
+                    }
+                    sb.Append("]}");
+                    return sb.ToString();
+                }
+
+                case "use":
+                {
+                    if (a.Length < 2) throw new Exception("usage: use <character>");
+                    string target = a[1];
+                    CharacterStats found = null;
+                    UnityEngine.Object[] all = Resources.FindObjectsOfTypeAll(typeof(CharacterStats));
+                    for (int i = 0; i < all.Length; i++)
+                    {
+                        CharacterStats st = all[i] as CharacterStats;
+                        if (st == null || !st.gameObject.scene.IsValid()) continue;
+                        if (PE_Paperdoll.IsObjectPaperdoll(st.gameObject)) continue;
+                        if (string.Equals(SafeName(st), target, StringComparison.OrdinalIgnoreCase) ||
+                            st.gameObject.name.IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            if (st.gameObject.activeInHierarchy) { found = st; break; }
+                            if (found == null) found = st;
+                        }
+                    }
+                    if (found == null) throw new Exception("character not found: " + target);
+                    GameObject user = GameState.s_playerCharacter.gameObject;
+                    bool ok = false;
+                    string via = "";
+                    Usable usable = found.GetComponentInChildren<Usable>(true);
+                    if (usable != null)
+                    {
+                        ok = usable.Use(user);
+                        via = "Usable";
+                    }
+                    else
+                    {
+                        NPCDialogue npc = found.GetComponentInChildren<NPCDialogue>(true);
+                        if (npc == null) throw new Exception("no Usable/NPCDialogue component on " + SafeName(found));
+                        ok = npc.Use(user);
+                        via = "NPCDialogue";
+                    }
+                    return "{\"ok\":" + Json.Bool(ok) + ",\"via\":" + Json.Str(via) + ",\"character\":" + Json.Str(SafeName(found)) + ",\"active\":" + Json.Bool(found.gameObject.activeInHierarchy) + "}";
+                }
+
+                case "talk":
+                {
+                    if (a.Length < 2) throw new Exception("usage: talk <character>");
+                    string target = a[1];
+                    CharacterStats found = null;
+                    UnityEngine.Object[] all = Resources.FindObjectsOfTypeAll(typeof(CharacterStats));
+                    for (int i = 0; i < all.Length; i++)
+                    {
+                        CharacterStats st = all[i] as CharacterStats;
+                        if (st == null || !st.gameObject.scene.IsValid()) continue;
+                        if (PE_Paperdoll.IsObjectPaperdoll(st.gameObject)) continue;
+                        if (st.gameObject.activeInHierarchy &&
+                            (string.Equals(SafeName(st), target, StringComparison.OrdinalIgnoreCase) ||
+                             st.gameObject.name.IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0))
+                        { found = st; break; }
+                    }
+                    if (found == null) throw new Exception("active character not found: " + target);
+                    NPCDialogue npc = found.GetComponentInChildren<NPCDialogue>(true);
+                    if (npc == null) throw new Exception("no NPCDialogue component on " + SafeName(found));
+                    GameObject user = GameState.s_playerCharacter.gameObject;
+                    bool ok = npc.Use(user);
+                    if (!ok)
+                    {
+                        MethodInfo mi = typeof(NPCDialogue).GetMethod("StartConversation", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                        if (mi != null) { mi.Invoke(npc, new object[] { user }); ok = true; }
+                    }
+                    return "{\"ok\":" + Json.Bool(ok) + ",\"character\":" + Json.Str(SafeName(found)) + "}";
+                }
+
+                case "walkto":
+                {
+                    if (a.Length < 2) throw new Exception("usage: walkto <character|x,z>");
+                    if (GameState.s_playerCharacter == null) throw new Exception("not in game");
+                    Vector3 dest = Vector3.zero;
+                    string targetName = a[1];
+                    CharacterStats found = null;
+                    UnityEngine.Object[] all = Resources.FindObjectsOfTypeAll(typeof(CharacterStats));
+                    for (int i = 0; i < all.Length; i++)
+                    {
+                        CharacterStats st = all[i] as CharacterStats;
+                        if (st == null || !st.gameObject.scene.IsValid()) continue;
+                        if (PE_Paperdoll.IsObjectPaperdoll(st.gameObject)) continue;
+                        if (st.gameObject.activeInHierarchy &&
+                            (string.Equals(SafeName(st), targetName, StringComparison.OrdinalIgnoreCase) ||
+                             st.gameObject.name.IndexOf(targetName, StringComparison.OrdinalIgnoreCase) >= 0))
+                        { found = st; break; }
+                    }
+                    if (found != null) { dest = found.transform.position; targetName = SafeName(found); }
+                    else
+                    {
+                        string[] parts = a[1].Split(',');
+                        if (parts.Length < 2) throw new Exception("character not found: " + a[1]);
+                        dest = new Vector3(float.Parse(parts[0], CultureInfo.InvariantCulture), GameState.s_playerCharacter.transform.position.y, float.Parse(parts[1], CultureInfo.InvariantCulture));
+                    }
+                    Mover mover = GameState.s_playerCharacter.GetComponent<Mover>();
+                    if (mover == null) throw new Exception("player has no Mover");
+                    bool ok = mover.PathToDestination(dest, 1000f, 1.5f);
+                    if (!ok) { mover.PathToDestination(dest); ok = true; }
+                    return "{\"ok\":" + Json.Bool(ok) + ",\"target\":" + Json.Str(targetName) + ",\"x\":" + Json.Num(dest.x) + ",\"z\":" + Json.Num(dest.z) + "}";
+                }
+
+                case "screenpos":
+                {
+                    if (a.Length < 2) throw new Exception("usage: screenpos <character>");
+                    string target = a[1];
+                    CharacterStats found = null;
+                    UnityEngine.Object[] all = Resources.FindObjectsOfTypeAll(typeof(CharacterStats));
+                    for (int i = 0; i < all.Length; i++)
+                    {
+                        CharacterStats st = all[i] as CharacterStats;
+                        if (st == null || !st.gameObject.scene.IsValid()) continue;
+                        if (PE_Paperdoll.IsObjectPaperdoll(st.gameObject)) continue;
+                        if (st.gameObject.activeInHierarchy &&
+                            (string.Equals(SafeName(st), target, StringComparison.OrdinalIgnoreCase) ||
+                             st.gameObject.name.IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0))
+                        { found = st; break; }
+                    }
+                    if (found == null) throw new Exception("character not found: " + target);
+                    Camera cam = Camera.main;
+                    if (cam == null)
+                    {
+                        Camera[] cams = Camera.allCameras;
+                        if (cams != null && cams.Length > 0) cam = cams[0];
+                    }
+                    if (cam == null) throw new Exception("no camera");
+                    Vector3 sp = cam.WorldToScreenPoint(found.transform.position);
+                    return "{\"ok\":true,\"character\":" + Json.Str(SafeName(found)) + ",\"x\":" + Json.Num(sp.x) + ",\"y\":" + Json.Num(sp.y) + ",\"screenX\":" + Json.Num(sp.x) + ",\"screenY\":" + Json.Num((float)Screen.height - sp.y) + ",\"depth\":" + Json.Num(sp.z) + ",\"screenHeight\":" + Screen.height + "}";
+                }
+
+                case "npcs":
+                {
+                    string filter = a.Length > 1 ? a[1] : "";
+                    StringBuilder sb = new StringBuilder();
+                    sb.Append("{\"ok\":true,\"npcs\":[");
+                    bool first = true;
+                    Vector3 playerPos = Vector3.zero;
+                    if (GameState.s_playerCharacter != null) playerPos = GameState.s_playerCharacter.transform.position;
+                    UnityEngine.Object[] all = Resources.FindObjectsOfTypeAll(typeof(CharacterStats));
+                    for (int i = 0; i < all.Length; i++)
+                    {
+                        CharacterStats st = all[i] as CharacterStats;
+                        if (st == null) continue;
+                        if (!st.gameObject.scene.IsValid()) continue;
+                        if (PE_Paperdoll.IsObjectPaperdoll(st.gameObject)) continue;
+                        string name = SafeName(st);
+                        string objName = st.gameObject.name;
+                        if (filter.Length > 0 &&
+                            name.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0 &&
+                            objName.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        if (!first) sb.Append(",");
+                        first = false;
+                        Faction f = st.GetComponent<Faction>();
+                        bool hostile = false;
+                        try { hostile = f != null && f.UnitHostileToPlayer; } catch { }
+                        PartyMemberAI pm = st.GetComponent<PartyMemberAI>();
+                        bool inParty = false;
+                        if (pm != null)
+                        {
+                            try { inParty = pm.AssignedSlot >= 0; } catch { }
+                        }
+                        Vector3 pos = st.transform.position;
+                        sb.Append("{\"name\":").Append(Json.Str(name));
+                        sb.Append(",\"objectName\":").Append(Json.Str(objName));
+                        sb.Append(",\"class\":").Append(Json.Str(st.CharacterClass.ToString()));
+                        sb.Append(",\"level\":").Append(st.Level.ToString(CultureInfo.InvariantCulture));
+                        sb.Append(",\"active\":").Append(Json.Bool(st.gameObject.activeInHierarchy));
+                        sb.Append(",\"hostile\":").Append(Json.Bool(hostile));
+                        sb.Append(",\"inParty\":").Append(Json.Bool(inParty));
+                        sb.Append(",\"x\":").Append(Json.Num(pos.x));
+                        sb.Append(",\"y\":").Append(Json.Num(pos.y));
+                        sb.Append(",\"z\":").Append(Json.Num(pos.z));
+                        sb.Append(",\"distance\":").Append(Json.Num(Vector3.Distance(playerPos, pos)));
+                        sb.Append("}");
+                    }
+                    sb.Append("]}");
+                    return sb.ToString();
+                }
+
+                case "combatants":
+                {
+                    List<Faction> list = new List<Faction>();
+                    GameState.GetAllActiveCombatants(list);
+                    StringBuilder sb = new StringBuilder();
+                    sb.Append("{\"ok\":true,\"inCombat\":").Append(Json.Bool(GameState.InCombat));
+                    sb.Append(",\"combatants\":[");
+                    bool first = true;
+                    Vector3 playerPos = Vector3.zero;
+                    if (GameState.s_playerCharacter != null) playerPos = GameState.s_playerCharacter.transform.position;
+                    for (int i = 0; i < list.Count; i++)
+                    {
+                        Faction f = list[i];
+                        if (f == null) continue;
+                        AIController ai = f.GetComponent<AIController>();
+                        CharacterStats st = f.GetComponent<CharacterStats>();
+                        if (st == null && ai != null) st = ai.CharacterStats;
+                        if (st == null) continue;
+                        if (!first) sb.Append(",");
+                        first = false;
+                        Health h = f.GetComponent<Health>();
+                        if (h == null) h = st.GetComponent<Health>();
+                        bool hostile = false;
+                        try { hostile = f.UnitHostileToPlayer; } catch { }
+                        bool dead = false, unc = false, inCombat = false;
+                        try { dead = f.IsDead; } catch { }
+                        if (ai != null)
+                        {
+                            try { unc = ai.IsUnconscious; } catch { }
+                            try { inCombat = ai.InCombat; } catch { }
+                        }
+                        sb.Append("{\"name\":").Append(Json.Str(SafeName(st)));
+                        sb.Append(",\"objectName\":").Append(Json.Str(st.gameObject.name));
+                        sb.Append(",\"class\":").Append(Json.Str(st.CharacterClass.ToString()));
+                        sb.Append(",\"level\":").Append(st.Level.ToString(CultureInfo.InvariantCulture));
+                        sb.Append(",\"hostile\":").Append(Json.Bool(hostile));
+                        sb.Append(",\"dead\":").Append(Json.Bool(dead));
+                        sb.Append(",\"unconscious\":").Append(Json.Bool(unc));
+                        sb.Append(",\"inCombat\":").Append(Json.Bool(inCombat));
+                        if (h != null)
+                        {
+                            sb.Append(",\"health\":").Append(Json.Num(h.CurrentHealth));
+                            sb.Append(",\"maxHealth\":").Append(Json.Num(h.MaxHealth));
+                            sb.Append(",\"stamina\":").Append(Json.Num(h.CurrentStamina));
+                            sb.Append(",\"maxStamina\":").Append(Json.Num(h.MaxStamina));
+                        }
+                        sb.Append(",\"distance\":").Append(Json.Num(Vector3.Distance(playerPos, st.transform.position)));
+                        sb.Append("}");
+                    }
+                    sb.Append("]}");
+                    return sb.ToString();
+                }
+
                 default:
                     throw new Exception("unknown command: " + op);
             }
+        }
+
+        private static MapData FindMap(string query)
+        {
+            if (WorldMap.Maps == null) return null;
+            MapData partial = null;
+            foreach (MapData m in WorldMap.Maps)
+            {
+                if (m == null) continue;
+                string scene = m.SceneName ?? "";
+                string path = m.Path ?? "";
+                string tag = m.MapTag ?? "";
+                string disp = "";
+                try { disp = m.DisplayName.GetText() ?? ""; } catch { }
+                if (string.Equals(scene, query, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(path, query, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(tag, query, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(disp, query, StringComparison.OrdinalIgnoreCase))
+                    return m;
+                if (partial == null &&
+                    (scene.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     path.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     tag.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     disp.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0))
+                    partial = m;
+            }
+            return partial;
         }
 
         // ------------------------------------------------------------------ party management

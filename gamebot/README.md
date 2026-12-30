@@ -162,6 +162,21 @@ The plugin can:
   uses), then reorders slots with `PartyMemberAI.SwapWith`.
 - **Plan builds** — `dump_progression` writes `bridge\progression.json` with
   every class/talent table, unlockable ability, unlock style and requirement.
+- **Quest / travel / battle diagnostics** — `difficulty [easy|normal|hard|potd|storytime]`
+  reads or sets the live game difficulty; `globals [filter]` dumps save global
+  flags; `quests [filter]` lists loaded quests, states and completion;
+  `maps [filter]` lists world-map destinations; `travel <scene|path|name>`
+  changes level via `GameState.ChangeLevel`; `combatants` lists active
+  combatants with faction, health, stamina and distance.
+- **Loading / interaction / combat helpers** — `load_save "<fileName>"`
+  loads a specific save via `GameResources.LoadGame`; `npcs [filter]` lists
+  scene characters with positions; `components <name>` lists components;
+  `talk <npc>` starts an NPC conversation; `use <npc>` tries Usable/NPCDialogue;
+  `walkto <npc|x,z>` paths the player; `screenpos <npc>` projects world to
+  screen; `heal_party` / `revive_party` restores all active party health/stamina
+  and revives unconscious members; `kill_hostiles` damages non-party combatants
+  (debug/fallback only). All are direct in-process game API calls and do not set
+  `CheatsEnabled` or disable achievements.
 
 ### Key findings / gotchas
 

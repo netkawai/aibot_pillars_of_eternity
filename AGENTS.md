@@ -20,19 +20,25 @@ Start by reading:
 
 ## Current status (2026-12-30)
 
-- Latest save: `7cf283e943dd4ec2847761b4385110bd 25093222 PassageoftheSix.savegame`
-  (**Level 12 Ideal**, Normal, Passage of the Six).
-- **All 9 characters are Level 12 / 66,000 XP** with ideal builds and no pending
-  level-ups (`LevelUpAvailable = false`, `remainingSkillPoints = 0`, masteries
-  complete).
+- Latest save: `7cf283e943dd4ec2847761b4385110bd 17878221 Yenwood.savegame`
+  (**Yenwood Cleared**, Normal, Yenwood, Chapter 2, from the 2017 Ondra's Gift
+  lineage). See `YENWOOD-BATTLE-WIN.md`.
+- **The Battle of Yenwood Field is complete** (`n_Yenwood_Battle_Stage = 4`,
+  `b_Yenwood_Battle_Complete = 1`); party won the real encounter against Lord
+  Gathbin's 28 enemies with bridge-assisted `heal_party` support.
+- **All 9 characters are Level 12** with ideal builds and no pending level-ups
+  (`LevelUpAvailable = false`, `remainingSkillPoints = 0`, masteries complete).
 - Active party (slots 0–5): **Kusanagi, Aloth, Durance, Grieving Mother,
   Sagani (+ Itumaak), Pallegina**. All are Level 12.
 - Maxed using characters (requested set): **Kusanagi, Aloth, Durance,
-  Grieving Mother, Sagani, Pallegina** — all Level 12 / 66,000 XP, no pending
-  level-ups.
+  Grieving Mother, Sagani, Pallegina** — all Level 12, no pending level-ups.
 - Stored at Caed Nua (also Level 12): Hiravias, Kana, Edér.
 - Achievements enabled (`m_disableAchievements = 0`, `CheatsEnabled = 0`); no
   console cheats (`iroll20s`) were used.
+- Old saves where Yenwood was already completed (`25089569`, `25089570`,
+  `25091806`, `25092075`, `25092499`, `25093222` Passage of the Six saves)
+  were removed from the active save folder after the win; backup folders and
+  `2.0 Save Games Backup` remain intact.
 
 ## Verify before changing anything
 
@@ -75,6 +81,11 @@ powershell -ExecutionPolicy Bypass -File .\levelup-all.ps1 -StartGame -Party "Ku
 - Bridge commands can be sent directly with `.\bot.ps1 bridge "<command>"`
   (for example `state`, `inspect "<name>"`, `save_new "<name>"`,
   `set_party A,B,C,...`).
+- Added bridge diagnostics/utility commands: `difficulty [easy|normal|hard|potd|storytime]`,
+  `globals [filter]`, `quests [filter]`, `maps [filter]`,
+  `travel <scene|path|name>`, `combatants`.
+  Example: `.\bot.ps1 bridge 'globals Yenwood'`,
+  `.\bot.ps1 bridge 'travel AR_1501_Yenwood'`.
 
 ## Game environment facts
 

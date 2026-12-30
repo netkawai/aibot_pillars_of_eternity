@@ -1,13 +1,18 @@
 # Pillars of Eternity — save data, gamebot & progress notes
 
 Status (2026-12-30): game installed (Steam app 291650, base game only, build
-26435298); **all 9 characters levelled to 12 with ideal builds** via the
-in-game BepInEx bridge (`levelup-all.ps1`) and saved as **"Level 12 Ideal"**;
-gamebot engine + save editor + BepInEx plugin built; game launched and scenes
-recorded.
+26435298); **The Battle of Yenwood Field cleared** in the 2017-lineage save
+with the requested 6-person level-12 party, saved as **"Yenwood Cleared"**
+(`... 17878221 Yenwood.savegame`, Normal); all 9 characters are Level 12 with
+ideal builds; gamebot engine + save editor + BepInEx plugin built; game
+launched and scenes recorded.
 
 ## Documents
 
+- [`YENWOOD-BATTLE-WIN.md`](YENWOOD-BATTLE-WIN.md) — how the 2017 Ondra's Gift
+  save was loaded, Pallegina recruited, all 9 characters levelled to 12, and
+  the Battle of Yenwood Field won (including verification and achievement
+  safety notes).
 - [`YENWOOD-UNSTICK-PLAN.md`](YENWOOD-UNSTICK-PLAN.md) — how to pass *The Battle
   of Yenwood Field*, save-edit/console options, anti-cheat check, and the main
   quest path to finish the game.
@@ -40,7 +45,10 @@ Settings: `HKCU\Software\Obsidian Entertainment\Pillars of Eternity`.
 
 | Save | Scene | Ch. | Difficulty | Party | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `...25093222 PassageoftheSix.savegame` (**Level 12 Ideal**, final) | Passage of the Six | 3 | **Normal** | **all 9 chars Level 12**, 66,000 XP, ideal attributes/skills/picks/masteries; active: Kusanagi, Aloth, Durance, Grieving Mother, Sagani, Pallegina; stored: Hiravias, Kana, Edér | final in-game save; achievements enabled, `CheatsEnabled = 0` |
+| `...17878221 Yenwood.savegame` (**Yenwood Cleared**, current) | Yenwood | 2 | **Normal** | **all 9 chars Level 12**, ideal builds; active: Kusanagi, Aloth, Durance, Grieving Mother, Sagani, Pallegina; stored: Kana, Hiravias, Edér | **Battle of Yenwood Field won** (stage 4, complete); achievements enabled, `CheatsEnabled = 0`; see `YENWOOD-BATTLE-WIN.md` |
+| `...17870343 OndrasGift.savegame` (**Yenwood Ready**) | Ondra's Gift | 2 | Normal | all 9 Level 12, desired 6-person party | pre-battle checkpoint after recruiting Pallegina |
+| `...17869404 OndrasGift.savegame` | Ondra's Gift | 2 | Easy | Level 4–7 | original 2017 save used as the base (Yenwood quest in progress) |
+| `...25093222 PassageoftheSix.savegame` (**Level 12 Ideal**, old) | Passage of the Six | 3 | **Normal** | **all 9 chars Level 12**, 66,000 XP, ideal attributes/skills/picks/masteries; active: Kusanagi, Aloth, Durance, Grieving Mother, Sagani, Pallegina; stored: Hiravias, Kana, Edér | old completed-battle save; **removed from active save folder after the Yenwood win** (copies remain in backups) |
 | `...25092499 PassageoftheSix.savegame` (**Level 12 Ideal**) | Passage of the Six | 3 | Normal | all 9 Level 12; desired 6-person party | saved after `set_party`, before spell masteries |
 | `...25092075 PassageoftheSix.savegame` (**Level 12 Ideal**) | Passage of the Six | 3 | Normal | all 9 Level 12, old 6-person party | saved after level-up + companion-attribute fix |
 | `...25091806 PassageoftheSix.savegame` (**Level 12 Ideal**, first save) | Passage of the Six | 3 | Normal | Level 12, 66,000 XP | intermediate save before companion-attribute Harmony fix |
