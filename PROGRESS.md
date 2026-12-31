@@ -10,22 +10,39 @@ session starts. Keep it updated at every major checkpoint.
 
 ## Current game state
 
-- Latest save: **Twin Elms Access** (`...18139748 PassageoftheSix.savegame`),
-  **Chapter 3**, **Passage of the Six**, Normal, all 9 characters Level 12,
-  achievements enabled, `CheatsEnabled = False`.
-- Current live position: **Elms' Reach** (`AR_1301_Twin_Elms_Exterior`),
-  in conversation with the delemgan sisters Sîdha and Rîhenwn near Teir Evron
-  (`Trigger_Script_Dryad_Scene` at `(-29.3,5.6)`), not in combat. Anamenfath
-  Bethwl conversation finished; `n_Twin_Elms_Access = 1` (free city access),
-  quest *The Assassin at Large* stage 1.
-- **New objective (2026-12-31):** before ending the game, earn **Explorer**,
-  **Last 5 Levels of Od Nua**, and **From the Clouds to the Depths** (in that
-  order), **without cheating** (no bridge travel/teleport/heal_party/console
-  shortcuts for this part; normal travel and combat). Prioritize
-  **Court of the Penitents** up to the Burial Isle pit, but do **not** jump in
-  (point of no return) until the pre-endgame maps, Od Nua levels 11-15, and
-  both dragon kills are complete. See `ACHIEVEMENT-EXPLORER.md`,
-  `ACHIEVEMENT-LAST-5-OD-NUA.md`, `ACHIEVEMENT-FROM-CLOUDS-TO-DEPTHS.md`.
+- Latest save: **Twin Elms Dryads** (`...18140604 ElmsReach.savegame`),
+  **Chapter 3**, **Elms' Reach**, Normal, all 9 characters Level 12,
+  achievements enabled, `CheatsEnabled = False`. Previous checkpoint **Twin
+  Elms Access** (`...18139748 PassageoftheSix.savegame`).
+- Current live position: **Teir Evron** (`AR_1303_Hall_Of_Stars`), inside the
+  Hall of Stars. Luminescent Adra Shard taken from `Container_2D_Altar` and
+  placed in `Switch_Stone_Stars_Beam` (crystals lit); walking to Hylea's shrine
+  `Switch_Shrine_Hylea` at `(16.7,8.9)` to start *The Nest Above the Clouds*.
+- Anamenfath Bethwl conversation finished; `n_Twin_Elms_Access = 1` (free city
+  access). Delemgan sisters Sîdha/Rîhenwn conversation finished: *The Assassin
+  at Large* complete, **Council of Stars** stage 1, **Court of the Penitents**
+  stage 1. No cheating for achievements: use normal walking/doors/world map
+  and real combat (no bridge travel/teleport/heal_party/console shortcuts).
+- **New objective (2026-12-31, logical order verified):** before ending the
+  game, earn these achievements in this order, **without cheating** (no bridge
+  travel/teleport/heal_party/console shortcuts for this part; normal travel and
+  combat):
+  1. **From the Clouds to the Depths** — kill the Sky Dragon (Temple of Hylea)
+     and the Adra Dragon (Od Nua level 15) in the same game session; never
+     spare either dragon.
+  2. **Last 5 Levels of Od Nua** — complete Od Nua levels 11-15 (the Adra
+     Dragon kill on level 15 overlaps step 1).
+  3. **Explorer** — last, because it requires the dead-end endgame maps
+     (Breith Eaman, Sun in Shadow 1 & 2) only reachable after jumping into the
+     Burial Isle pit (point of no return). Visit all 148 pre-endgame maps and
+     finish steps 1-2 before jumping; then jump and reach Sun in Shadow so
+     Explorer pops before the final boss.
+  - Main-quest priority remains reaching **Sun in Shadow** (`Court of the
+    Penitents` -> `Memories of the Ancients`), progressing as far as possible
+    while keeping all three achievements achievable. Do **not** jump into the
+    Burial Isle pit until steps 1-2 and all 148 pre-endgame Explorer maps are
+    done. See `ACHIEVEMENT-FROM-CLOUDS-TO-DEPTHS.md`,
+    `ACHIEVEMENT-LAST-5-OD-NUA.md`, `ACHIEVEMENT-EXPLORER.md`.
 - Explorer progress at the "Twin Elms Access" save: **84 / 152** required maps
   visited (`AR_*.lvl` entries in save); 69 missing at that save (Elms' Reach is
   visited live but not yet saved). Keep the same game session running until
@@ -39,7 +56,9 @@ session starts. Keep it updated at every major checkpoint.
   - `...18087528 FirstFires.savegame` — **First Fires Arrived**
   - `...18099077 CrucibleKeep.savegame` — **Winds of Steel Complete**
   - `...18099423 HadretHouse.savegame` — **Invite Obtained**
-  - `...18135677 AedelwanBridge.savegame` — **Act 2 Complete** (current)
+  - `...18135677 AedelwanBridge.savegame` — **Act 2 Complete**
+  - `...18139748 PassageoftheSix.savegame` — **Twin Elms Access**
+  - `...18140604 ElmsReach.savegame` — **Twin Elms Dryads** (current)
 - Party (all Level 12, ideal builds):
   - Active: **Kusanagi, Aloth, Durance, Grieving Mother, Sagani (+ Itumaak),
     Pallegina**

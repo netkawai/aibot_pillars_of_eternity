@@ -8,6 +8,10 @@ normal party tactics, pause, buffs, potions and scrolls.
 
 ## Conditions
 
+- **Logical order: first** — do this before Explorer's point-of-no-return
+  endgame maps; kill the Sky Dragon, then clear Od Nua levels 11-15 and kill
+  the Adra Dragon in the same game session (also completes *Last 5 Levels of Od
+  Nua*).
 - **MISSABLE:** Both dragons must be **killed in battle**. Any dialogue choice
   that lets a dragon stay/leave/be spared voids the achievement.
 - **Sky Dragon:** Temple of Hylea (`AR_1204_Oldsong_The_Nest`), reached via the

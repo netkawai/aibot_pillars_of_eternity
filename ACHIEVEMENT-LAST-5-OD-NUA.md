@@ -9,6 +9,9 @@ use normal pause/tactics/potions/scrolls, and keep `CheatsEnabled = False`.
 
 ## Conditions
 
+- **Logical order: second** — after killing the Sky Dragon and alongside
+  *From the Clouds to the Depths* (the Adra Dragon kill on level 15 counts for
+  both), and before Explorer's point-of-no-return endgame maps.
 - The Endless Paths of Od Nua are beneath Caed Nua (15 levels total). The
   **last 5 levels are levels 11-15**:
   - `AR_1011_Od_Nua_Fungus` (Level 11)

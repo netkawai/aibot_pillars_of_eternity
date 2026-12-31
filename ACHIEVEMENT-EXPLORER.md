@@ -8,6 +8,12 @@
 
 ## Conditions
 
+- **Logical order: do Explorer LAST** (after *From the Clouds to the Depths*
+  and *Last 5 Levels of Od Nua*). Explorer requires the dead-end endgame maps
+  (`Breith Eaman`, `Sun in Shadow 1 & 2`) that are only reachable after jumping
+  into the Burial Isle pit (point of no return). Visit all 148 pre-endgame maps
+  first, then jump and reach Sun in Shadow so Explorer pops before the final
+  boss.
 - Base game only: **152 required maps** (all named base-game `AR_*` maps except
   `AR_0507_Heritage_Hill_Mausoleum_03`, `AR_1302_Weald_Of_Fates` and the bonus
   `AR_1501_Yenwood`; White March `PX1_*` / `PX2_*` maps do not count).
