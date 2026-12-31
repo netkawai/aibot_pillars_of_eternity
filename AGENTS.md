@@ -241,7 +241,9 @@ recordings:
   otherwise do not use it.
 - **Faster normal travel (no bridge teleport):** press `D` to toggle **Fast
   Mode** (1.8x movement speed outside combat; auto-disabled in combat) - the
-  HUD shows "Fast Mode Active"; press `S` for Slow Mode. Zoom out with `-`
+  HUD shows "Fast Mode Active". **Fast Mode turns off automatically when a
+  battle ends, so press `D` again after every battle/combat** to re-activate
+  it before continuing travel. Press `S` for Slow Mode. Zoom out with `-`
   (or `=` to zoom in), follow selected with `.`, select all with Backspace,
   highlight interactables with Tab, and click far walkable path tiles / use
   normal world-map transitions rather than walking map edge to map edge.

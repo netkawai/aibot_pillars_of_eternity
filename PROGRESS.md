@@ -35,7 +35,8 @@ session starts. Keep it updated at every major checkpoint.
   User accepts taking time; limit bridge teleports/shortcuts and travel
   normally when it could affect battle conditions/triggers.
 - **Faster normal travel:** `D` toggles Fast Mode (1.8x outside combat,
-  auto-disabled in combat; HUD shows "Fast Mode Active"); `S` slow mode;
+  auto-disabled in combat; HUD shows "Fast Mode Active"). **Re-enable Fast
+  Mode with `D` after every battle ends** (it turns off automatically); `S` slow mode;
   `-`/`=` zoom; `.` follow selected; Backspace select all; Tab interactables;
   use normal world map transitions and click far walkable path tiles.
 - Current live state after reload/teleport to Northweald ridge: party at
