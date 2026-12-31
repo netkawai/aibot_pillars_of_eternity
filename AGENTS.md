@@ -262,6 +262,27 @@ recordings:
 - Recording: start recording when combat actually begins; keep through victory
   / quest-update scene; stop and delete any recording where combat/win scene
   is missing.
+- **Never guess navigation; use a full map first (user request, 2026-12-31):**
+  before moving the party, search the internet for the area's full map / route
+  and determine the exact direction and waypoints from the current position.
+  Useful map sources: gamepressure.com guide maps (e.g., Northweald M57:
+  `https://www.gamepressure.com/static/mapy/en/gfx/map_1219.jpg`), GameBanshee
+  location maps, Sorcerer's Place walkthrough maps, itemmaps.com,
+  maps.tildrix.dev, and the in-game area map (`M`). Record the route/landmarks
+  in `PROGRESS.md` before walking.
+- **Northweald route note (2026-12-31):** full map `M57 - Northweald` downloaded
+  to `C:\Users\kawai\AppData\Local\Temp\opencode\northweald-map.jpg` (gamepressure
+  map_1219.jpg). Landmarks: M39 Oldsong entrance bottom-left; M58 Temple of
+  Hylea stairs top-left; point 2 Cwineth/ford bottom-center; point 6 Esmar
+  right-center; point 8 Fangs bottom-right; point 9 river/cave center.
+  Exact bridge coords: `Examinable_Hylea_North` (-4.1,-67.8),
+  `SI_Sky_Dragon_Ridge` (7.6,-72.0), `Trigger_Nest_Visibility` (11.0,-66.2),
+  waterfall/Fiorm body around (-27.5,-0.3), river path between. From the
+  central river/waterfall area (current ~(-6.3,11.6)): follow the river/path
+  down/southwest to the central junction near Cwineth/ford (point 2), then take
+  the forest path west/northwest and north up to the M58 stairs in the
+  upper-left (ridge/boulder at (-4.1,-67.8)/(7.6,-72.0)). Do not walk blind
+  into unexplored dark areas.
 
 ## Context-reset progress rule (user request, 2026-12-30)
 

@@ -39,13 +39,25 @@ session starts. Keep it updated at every major checkpoint.
   Mode with `D` after every battle ends** (it turns off automatically); `S` slow mode;
   `-`/`=` zoom; `.` follow selected; Backspace select all; Tab interactables;
   use normal world map transitions and click far walkable path tiles.
-- Current live state after reload/teleport to Northweald ridge: party at
-  `(-2,-66)` among 2 Adragans, 3 Adra Beetles, 2 Stone Beetles (red hostile
-  rings) but `inCombat=False`, `paused=False`; Fast Mode toggled on via `D`
-  (screenshot `scenes/485-fast-mode-test.png`). No battle/recording active.
-  Next: start/clear the ridge fight normally, use hammer/chisel on
-  `SI_Sky_Dragon_Ridge` / `Examinable_Hylea_North`, enter Temple of Hylea via
-  normal stairs, walk into `Trigger_Dragon_Intro` at `(-1.2,5.4)`.
+- **Northweald normal travel progress (2026-12-31):** after save+reload fix
+  (`Northweald Ridge Approach`, `...18172271 Northweald.savegame`), normal
+  walking works. Party entered Northweald at `(15.8,3.1)`, cleared bears and
+  forest-lurker/blight encounters along the river, walked to waterfall/Fiorm
+  area `(-22,2.1)`, and returned to current `(-6.3,11.6)` on the river path.
+  Fast Mode is re-enabled (`D`) after every battle. No active recording.
+- **Full-map rule / Northweald route:** downloaded gamepressure full map
+  `M57 - Northweald` to
+  `C:\Users\kawai\AppData\Local\Temp\opencode\northweald-map.jpg`
+  (`https://www.gamepressure.com/static/mapy/en/gfx/map_1219.jpg`). Map
+  landmarks: M39 Oldsong entrance bottom-left, M58 Temple of Hylea stairs
+  top-left, point 2 Cwineth/ford bottom-center, point 6 Esmar right-center,
+  point 8 Fangs bottom-right, point 9 river/cave center. Exact game coords:
+  `Examinable_Hylea_North` (-4.1,-67.8), `SI_Sky_Dragon_Ridge` (7.6,-72.0),
+  `Trigger_Nest_Visibility` (11.0,-66.2), Fiorm/waterfall (-27.5,-0.3).
+  Route from current `(-6.3,11.6)`: follow river/path down/southwest to central
+  junction near Cwineth/ford (point 2), then forest path west/northwest and
+  north to M58 stairs/ridge top-left. Do not guess navigation; use full map +
+  in-game map (`M`) and record route before moving.
 - Bad Sky Dragon pre-battle recordings were stopped and deleted; no valid Sky
   Dragon battle recording yet and no win yet.
 - Anamenfath Bethwl conversation finished; `n_Twin_Elms_Access = 1` (free city
