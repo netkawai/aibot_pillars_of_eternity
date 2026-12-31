@@ -229,6 +229,31 @@ recordings:
   11-15, and both dragon kills are done. After jumping, visit Breith Eaman /
   Sun in Shadow 1 / Sun in Shadow 2 to finish Explorer, then finish the game.
 
+## Normal travel / limit bridge teleport rule (user request, 2026-12-31)
+
+- **Limit bridge `teleport_party` / `travel` / `world_travel` and
+  `start_conversation`.** The user is OK with taking time: travel normally
+  through world map, doors, stairs and area transitions, and walk to triggers.
+- Bridge teleport/start_conversation can bypass area-transition setup and
+  intro cutscenes, place the party off-navmesh (ground clicks stop working),
+  and leave quest/battle triggers broken. Only use a bridge shortcut when
+  necessary and **confident it does not affect battle conditions/triggers**;
+  otherwise do not use it.
+- **Sky Dragon condition (verified lesson):** enter Temple of Hylea normally via
+  Northweald -> upper-left ridge/stairs (clear ridge guardians, interact with
+  `SI_Sky_Dragon_Ridge` / `Examinable_Hylea_North` using hammer and chisel to
+  clear the boulder), enter through the normal stairs transition, and walk into
+  `Trigger_Dragon_Intro` at `(-1.2,5.4)` so the intro cutscene/conversation
+  starts naturally (`b_Nest_Dragon_Intro = 1`). Then choose `4: [Attack]
+  "Not if I kill you both."`; this sets the dragon hostile
+  (`b_Nest_Dragon_Support_Spawned = 1`) and starts real combat. Do NOT enter
+  Temple of Hylea by bridge travel/teleport or start the dragon conversation
+  with `start_conversation`; that produced a hostile red-circle dragon with
+  `n_Nest_Dragon_Combat = 0`, no combat, and no valid attack.
+- Recording: start recording when combat actually begins; keep through victory
+  / quest-update scene; stop and delete any recording where combat/win scene
+  is missing.
+
 ## Context-reset progress rule (user request, 2026-12-30)
 
 - **"Clear the game" means reach the ending / credits** (finish all main

@@ -14,10 +14,28 @@ session starts. Keep it updated at every major checkpoint.
   **Chapter 3**, **Elms' Reach**, Normal, all 9 characters Level 12,
   achievements enabled, `CheatsEnabled = False`. Previous checkpoint **Twin
   Elms Access** (`...18139748 PassageoftheSix.savegame`).
-- Current live position: **Teir Evron** (`AR_1303_Hall_Of_Stars`), inside the
-  Hall of Stars. Luminescent Adra Shard taken from `Container_2D_Altar` and
-  placed in `Switch_Stone_Stars_Beam` (crystals lit); walking to Hylea's shrine
-  `Switch_Shrine_Hylea` at `(16.7,8.9)` to start *The Nest Above the Clouds*.
+- Current live position: **Northweald** ridge near `(-2,-66)`, beside the
+  ridge guardians (2 Adragans, 3 Adra Beetles, 2 Stone Beetles) and
+  `SI_Sky_Dragon_Ridge` / `Examinable_Hylea_North` boulder area. Latest save
+  is still **Hylea Vision** (`...18167492 TeirEvron.savegame`) in Teir Evron.
+- Hylea shrine vision finished; *The Nest Above the Clouds* active (stage 1
+  on save; stage 2 on Temple/Northweald load), Council of Stars stage 2,
+  `n_Gods_Favor_Stage = 2`.
+- **Sky Dragon lesson / normal travel rule:** Do not use bridge
+  `world_travel`/`travel`/`teleport_party` into Temple of Hylea or
+  `start_conversation` for the dragon. That bypassed `Trigger_Dragon_Intro`
+  (`b_Nest_Dragon_Intro = 0`), left the party off-navmesh (ground clicks did
+  not move), set `b_Nest_Dragon_Support_Spawned = 1` but kept
+  `n_Nest_Dragon_Combat = 0` - red hostile dragon with no combat/attack and no
+  valid win. **Normal route:** clear Northweald ridge guardians, interact with
+  `SI_Sky_Dragon_Ridge` / `Examinable_Hylea_North` using hammer and chisel to
+  clear the boulder, enter Temple of Hylea via normal stairs transition, walk
+  into `Trigger_Dragon_Intro` at `(-1.2,5.4)` to start intro
+  cutscene/conversation, then choose `4: [Attack] "Not if I kill you both."`.
+  User accepts taking time; limit bridge teleports/shortcuts and travel
+  normally when it could affect battle conditions/triggers.
+- Bad Sky Dragon pre-battle recordings were stopped and deleted; no valid Sky
+  Dragon battle recording yet and no win yet.
 - Anamenfath Bethwl conversation finished; `n_Twin_Elms_Access = 1` (free city
   access). Delemgan sisters Sîdha/Rîhenwn conversation finished: *The Assassin
   at Large* complete, **Council of Stars** stage 1, **Court of the Penitents**

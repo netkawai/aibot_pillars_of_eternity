@@ -41,6 +41,17 @@ fight ~5–10 min; Adra Dragon fight ~10–25 min with retries; prep/travel/loot
 
 ### Sky Dragon (Temple of Hylea)
 
+- **Entry/trigger condition (do not bypass):** travel normally via Northweald
+  -> upper-left ridge/stairs (clear ridge guardians, use `SI_Sky_Dragon_Ridge`
+  / `Examinable_Hylea_North` with hammer and chisel to clear the boulder) and
+  enter Temple of Hylea through the normal stairs transition. Walk into
+  `Trigger_Dragon_Intro` at `(-1.2,5.4)` so the intro cutscene/conversation
+  starts naturally (`b_Nest_Dragon_Intro = 1`). Then choose `4: [Attack]
+  "Not if I kill you both."` - this sets the dragon hostile and starts real
+  combat (`n_Nest_Dragon_Combat = 1`). Do **not** use bridge
+  `travel`/`world_travel`/`teleport_party` to enter Temple or
+  `start_conversation` to start the dragon dialogue; that bypassed the intro
+  trigger and produced a red hostile dragon with no combat/attack.
 - Level 12 party; pre-buff with fire/lightning resistance food and potions,
   spread the party against breath/stun AoE, use summons/figurines and healing
   potions/spells.
