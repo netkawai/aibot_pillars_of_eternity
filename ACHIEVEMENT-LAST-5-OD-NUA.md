@@ -8,6 +8,13 @@ console cheats (`iroll20s`), no editing globals/achievements. Fight with the
 whole party using pause/tactics/potions/scrolls and keep `CheatsEnabled =
 False`.
 
+**Estimated time (with allowed shortcuts):** **~45–90 minutes** for levels
+11–15 (optimistic ~45 min; realistic ~1–1.5 h). Direct `travel`/teleport to
+levels + `heal_party` support makes the four dungeon levels fast (~5–10 min
+each); Guardian of Od Nua and Adra Dragon are the main fights. Add ~30–45 min
+if also walking/clearing levels 3–10 for Explorer; the Adra Dragon kill
+overlaps *From the Clouds to the Depths*.
+
 ## Conditions
 
 - **Logical order: second** — after killing the Sky Dragon and alongside

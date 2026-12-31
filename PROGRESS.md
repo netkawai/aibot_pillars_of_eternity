@@ -46,6 +46,12 @@ session starts. Keep it updated at every major checkpoint.
     Burial Isle pit until steps 1-2 and all 148 pre-endgame Explorer maps are
     done. See `ACHIEVEMENT-FROM-CLOUDS-TO-DEPTHS.md`,
     `ACHIEVEMENT-LAST-5-OD-NUA.md`, `ACHIEVEMENT-EXPLORER.md`.
+  - **Re-estimated remaining time with allowed `heal_party`/teleport
+    shortcuts:** From the Clouds to the Depths ~30–90 min; Last 5 Levels of Od
+    Nua ~45–90 min (add ~30–45 min if clearing levels 3–10); Explorer ~1–2 h;
+    main quest to Sun in Shadow/ending ~1.5–3 h. **Overall ~3.5–7 h gameplay**
+    (optimistic ~3 h; realistic ~4–6 h), roughly 1.5–2× wall-clock with agent
+    overhead.
 - Explorer progress at the "Twin Elms Access" save: **84 / 152** required maps
   visited (`AR_*.lvl` entries in save); 69 missing at that save (Elms' Reach is
   visited live but not yet saved). Keep the same game session running until

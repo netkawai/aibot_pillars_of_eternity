@@ -7,6 +7,14 @@
 console `iroll20s`, no save/global/achievement edits). Prefer normal gameplay
 travel (walking, doors, world map) when practical.
 
+**Estimated time (with allowed shortcuts):** **~1–2 hours** for the 69 missing
+maps (optimistic ~1 h; realistic ~1.5–2 h). Loading each map + verifying
+`.lvl` entry takes ~20–60 s; allow ~15–30 min for quest-locked interiors
+(Llensi's Dwelling, Wailing Banshee lighthouse, Doemenel Manor, Raedric's
+Hold, Temple of Hylea) and ~5–10 min for the final four endgame maps after
+jumping into the pit. Do this last so the endgame jump does not lock out the
+other two achievements.
+
 ## Conditions
 
 - **Logical order: do Explorer LAST** (after *From the Clouds to the Depths*

@@ -7,6 +7,11 @@
 console cheats (`iroll20s`) or global/save/achievement edits. Fight both
 dragons with the whole party, pause, buffs, potions and scrolls.
 
+**Estimated time (with allowed shortcuts):** **~30–90 minutes** (optimistic
+~30–45 min; realistic ~1–1.5 h including retries and recording). Sky Dragon
+fight ~5–10 min; Adra Dragon fight ~10–25 min with retries; prep/travel/loot
+~10–15 min. Keep both kills in the same game session.
+
 ## Conditions
 
 - **Logical order: first** — do this before Explorer's point-of-no-return
