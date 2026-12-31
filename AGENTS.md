@@ -151,6 +151,27 @@ powershell -ExecutionPolicy Bypass -File .\levelup-all.ps1 -StartGame -Party "Ku
   clicks move the selected party. `Mover.PathToDestination` via the bridge does
   not move the player in this install.
 
+## Battle camera rule (user request, 2026-12-30)
+
+- **Whenever a battle starts, move the mouse pointer and make sure the party /
+  fighting characters are visible on screen.** The user watches the game and
+  could only see the bottom character-status bar when the camera was left
+  off-screen after travel/teleport.
+- Do this every time before unpausing/looping the fight: move the mouse over
+  the game window and **double-click a party portrait** (e.g. Kusanagi at
+  `(45, 730)`) to center the camera on the party, or call the bridge
+  `focus_camera`; keep the camera on the action while pausing/healing.
+- Also keep this in the recording/battle checklist in
+  `MAIN-QUEST-CLEAR-STRATEGY.md` and note it in `SCENES.md` if relevant.
+
+## Use the whole party in battles (user request, 2026-12-30)
+
+- In every battle, use **all active party members** (Kusanagi, Aloth, Durance,
+  Grieving Mother, Sagani + Itumaak, Pallegina), not just Kusanagi. Call
+  `select_all` for party selection and use `heal_party` (whole party), not
+  single-character actions. Double-clicking Kusanagi's portrait is only for
+  centering the camera, not for limiting who fights.
+
 ## Safety rules
 
 - **Never modify or delete the original save** (`...25089569...`); `poe-save.ps1 edit`

@@ -868,6 +868,73 @@ namespace PoEBot
                     catch (Exception ex) { return "{\"ok\":false,\"error\":" + Json.Str(ex.Message) + "}"; }
                 }
 
+                case "focus_camera":
+                {
+                    try
+                    {
+                        Player p = GameState.s_playerCharacter.GetComponent<Player>();
+                        if (p == null) throw new Exception("no Player component");
+                        p.ResetCameraFollow();
+                        return "{\"ok\":true}";
+                    }
+                    catch (Exception ex) { return "{\"ok\":false,\"error\":" + Json.Str(ex.Message) + "}"; }
+                }
+
+                case "usables":
+                {
+                    string filter = a.Length > 1 ? a[1] : "";
+                    StringBuilder sb = new StringBuilder();
+                    sb.Append("{\"ok\":true,\"usables\":[");
+                    bool first = true;
+                    Vector3 playerPos = Vector3.zero;
+                    if (GameState.s_playerCharacter != null) playerPos = GameState.s_playerCharacter.transform.position;
+                    UnityEngine.Object[] all = Resources.FindObjectsOfTypeAll(typeof(Usable));
+                    for (int i = 0; i < all.Length; i++)
+                    {
+                        Usable u = all[i] as Usable;
+                        if (u == null || !u.gameObject.scene.IsValid() || !u.gameObject.activeInHierarchy) continue;
+                        string n = u.gameObject.name;
+                        string pn = u.transform.parent != null ? u.transform.parent.name : "";
+                        if (filter.Length > 0 &&
+                            n.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0 &&
+                            pn.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        if (!first) sb.Append(",");
+                        first = false;
+                        Vector3 pos = u.transform.position;
+                        sb.Append("{\"name\":").Append(Json.Str(n));
+                        sb.Append(",\"parent\":").Append(Json.Str(pn));
+                        sb.Append(",\"x\":").Append(Json.Num(pos.x));
+                        sb.Append(",\"y\":").Append(Json.Num(pos.y));
+                        sb.Append(",\"z\":").Append(Json.Num(pos.z));
+                        sb.Append(",\"distance\":").Append(Json.Num(Vector3.Distance(playerPos, pos)));
+                        sb.Append("}");
+                    }
+                    sb.Append("]}");
+                    return sb.ToString();
+                }
+
+                case "use_object":
+                {
+                    if (a.Length < 2) throw new Exception("usage: use_object <name>");
+                    string filter = a[1];
+                    Usable found = null;
+                    UnityEngine.Object[] all = Resources.FindObjectsOfTypeAll(typeof(Usable));
+                    for (int i = 0; i < all.Length; i++)
+                    {
+                        Usable u = all[i] as Usable;
+                        if (u == null || !u.gameObject.scene.IsValid() || !u.gameObject.activeInHierarchy) continue;
+                        string n = u.gameObject.name;
+                        string pn = u.transform.parent != null ? u.transform.parent.name : "";
+                        if (string.Equals(n, filter, StringComparison.OrdinalIgnoreCase) ||
+                            n.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            pn.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
+                        { found = u; break; }
+                    }
+                    if (found == null) throw new Exception("usable object not found: " + filter);
+                    bool ok = found.Use(GameState.s_playerCharacter.gameObject);
+                    return "{\"ok\":" + Json.Bool(ok) + ",\"name\":" + Json.Str(found.gameObject.name) + "}";
+                }
+
                 case "screenpos":
                 {
                     if (a.Length < 2) throw new Exception("usage: screenpos <character>");

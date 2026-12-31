@@ -43,6 +43,13 @@ Sagani + Itumaak (Ranger), Pallegina (Paladin). Stored: Kana, Hiravias, Edér
 
 ### During the fight
 
+0. **Camera + whole party first:** whenever combat starts, move the mouse
+   pointer over the game, call `select_all`, and **double-click a party
+   portrait** (or call bridge `focus_camera`) so the party and enemies are
+   visible on screen before unpausing/looping. Use **all active party
+   members** in the fight (Kusanagi, Aloth, Durance, Grieving Mother,
+   Sagani + Itumaak, Pallegina), not just Kusanagi. Never leave the user
+   looking at an off-screen battlefield / only the bottom status bar.
 1. **Pause immediately at combat start** and re-pause frequently (every few
    seconds or after each cast).
 2. **Kill high-threat enemies first:** enemy wizards/battlemages, priests,

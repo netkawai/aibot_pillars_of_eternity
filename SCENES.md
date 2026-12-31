@@ -94,6 +94,20 @@ Save-GBScreenshot -Path ..\scenes\07-game-printwindow.png -Process PillarsOfEter
   picks + masteries present (Aloth 2/2, Durance 2/2, Hiravias 2/2), party 6
   and stored 3 as expected. `poe-save.ps1 inspect` shows all 9 at Level 12.
 
+## Video / battle recording notes (2026-12-30, later)
+
+- The Yenwood battle was won but not recorded live; a slideshow summary was
+  reconstructed from the captured screenshots:
+  `scenes/yenwood-battle-summary.mp4` (not committed; `scenes/` is gitignored).
+- Recording tooling installed/verified: **ffmpeg 9.1** via winget; Windows Game
+  Bar `Win+Alt+R` produced no file on this machine. `gamebot/record-video.ps1`
+  records the game window with **video + game audio** (gdigrab + Stereo Mix
+  AAC); verified MP4 has H.264 video and AAC stereo audio.
+- Main-quest continuation (only main quests): *Undying Heritage* at Heritage
+  Hill Tower is in progress; Tower Level 1 and Tower Level 2 skeleton/undead
+  battles are being recorded. See `MAIN-QUEST-CLEAR-STRATEGY.md` and
+  `PARTY-DEATH-ANALYSIS.md`.
+
 ## Notes / next steps
 
 - **Window mode note:** the earlier window-mode window was 1296×807 at
