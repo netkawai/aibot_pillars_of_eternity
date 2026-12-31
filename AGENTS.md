@@ -117,6 +117,11 @@ powershell -ExecutionPolicy Bypass -File .\levelup-all.ps1 -StartGame -Party "Ku
   `gamebot/record-video.ps1` is the local recorder; update/verify its audio
   device before the next battle. Recordings are scratch media (consider
   `scenes/` / `recordings/`, not committed).
+- **QuickTime compatibility:** recordings must be finalized (stop recording)
+  before opening; use H.264 **Main profile** (`-profile:v main -level:v 4.0
+  -pix_fmt yuv420p -tag:v avc1`) + **AAC-LC** stereo 48 kHz
+  (`-profile:a aac_low`) in MP4 with `+faststart`. The recorder script has been
+  updated accordingly; old files can be re-encoded with ffmpeg.
 - Also note this requirement in `SCENES.md` when the next battle is recorded.
 
 ## Party-death analysis rule (user request, 2026-12-30)

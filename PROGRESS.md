@@ -86,6 +86,10 @@ Next main-quest steps after Winds of Steel:
   Always start recording before a battle, center camera first, stop after win.
   Delete any recording where party died or characters not visible; keep only
   winning battles with audio + visible characters.
+- **QuickTime compatibility:** stop/finalize a recording before opening it
+  (in-progress MP4 is incomplete). `record-video.ps1` now uses H.264 Main
+  profile level 4.0 yuv420p + AAC-LC stereo 48 kHz + faststart; re-encode old
+  recordings if QuickTime rejects them.
 - Recordings folder (`recordings/`, gitignored) currently keeps only
   `20261230-223042-winds-of-steel-forge-knights.mp4` (Forge Knight steps win).
   Yenwood summary slideshow: `scenes/yenwood-battle-summary.mp4`.
