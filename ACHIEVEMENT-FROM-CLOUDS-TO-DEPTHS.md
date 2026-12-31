@@ -42,8 +42,13 @@ fight ~5–10 min; Adra Dragon fight ~10–25 min with retries; prep/travel/loot
   complete**, Hylea granted aid; saved **Hylea Favor** (`...18216187
   TeirEvron.savegame`). Valid recording:
   `recordings/20261231-053150-sky-dragon-win-quicktime.mp4` (final frame shows
-  dead dragon + XP). Remaining for this achievement: kill **Adra Dragon** on
-  Od Nua level 15 in the same game session (do not restart game).
+  dead dragon + XP). **Adra Dragon (Sefyra) KILLED** on Od Nua level 15
+  (2026-12-31); *The Master Below* complete (`states=[2]`, `endStateId=0`);
+  saved **Adra Dragon Slain** (`...18252669
+  EndlessPathsofOdNuaLevel15.savegame`), Normal, `CheatsEnabled = False`.
+  Valid recording: `recordings/20261231-065015-adra-dragon-win-quicktime.mp4`
+  (final frame shows combat end/kill log). Both dragons were killed in the
+  same game session → achievement should be unlocked.
 
 ## Strategy
 

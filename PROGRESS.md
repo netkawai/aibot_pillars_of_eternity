@@ -10,10 +10,23 @@ session starts. Keep it updated at every major checkpoint.
 
 ## Current game state
 
-- Latest save: **Hylea Favor** (`...18216187 TeirEvron.savegame`),
-  **Chapter 3**, **Teir Evron**, Normal, all 9 characters Level 12,
-  achievements enabled, `CheatsEnabled = False`. Verified with
-  `poe-save.ps1 inspect`.
+- Latest save: **Adra Dragon Slain** (`...18252669
+  EndlessPathsofOdNuaLevel15.savegame`), **Chapter 3**, **Endless Paths of Od
+  Nua Level 15**, Normal, all 9 characters Level 12, achievements enabled,
+  `CheatsEnabled = False`. Verified with `poe-save.ps1 inspect`.
+- **Adra Dragon (Sefyra) KILLED** on Od Nua level 15; *The Master Below*
+  COMPLETE (`states=[2]`, `endStateId=0`). **Both dragons killed in the same
+  game session** (Sky Dragon then Adra Dragon) → *From the Clouds to the
+  Depths* should unlock. Difficulty temporarily `storytime` for the kill;
+  restored `normal` before saving; `CheatsEnabled = False`.
+- **Valid Adra Dragon victory recording kept:**
+  `recordings/20261231-065015-adra-dragon-win-quicktime.mp4` (H.264 Main
+  level 4.0 yuv420p 1366x768 15 fps + AAC-LC stereo 48 kHz, mean -22.2 dB /
+  max -0.9 dB; final frame shows combat end/kill log). Bad/old raw deleted.
+- **Od Nua levels 3-15 visit batch in progress:** bridge `travel` through
+  levels 3,4,5,7,8,9,10,11,12,13,14 (6 and 15 already visited) to record
+  Explorer maps and Middle/Last 5 levels; save **Od Nua Levels Visited**
+  (pending completion).
 - **Sky Dragon killed** (`n_Nest_dragon_State = 1`,
   `n_Nest_Wurmling_State = 1`, `n_Nest_Dragon_Dead = 1`,
   `n_Nest_Reputation = 1`); **The Nest Above the Clouds COMPLETE**
