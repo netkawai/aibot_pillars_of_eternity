@@ -33,8 +33,10 @@ session starts. Keep it updated at every major checkpoint.
   1. **From the Clouds to the Depths** — kill the Sky Dragon (Temple of Hylea)
      and the Adra Dragon (Od Nua level 15) in the same game session; never
      spare either dragon.
-  2. **Last 5 Levels of Od Nua** — complete Od Nua levels 11-15 (the Adra
-     Dragon kill on level 15 overlaps step 1).
+  2. **Middle 5 Levels of Od Nua** — complete Od Nua levels 6-10.
+     **Last 5 Levels of Od Nua** — complete Od Nua levels 11-15 (the Adra
+     Dragon kill on level 15 overlaps step 1). Both tracked in
+     `ACHIEVEMENT-LAST-5-OD-NUA.md`.
   3. **Explorer** — last, because it requires the dead-end endgame maps
      (Breith Eaman, Sun in Shadow 1 & 2) only reachable after jumping into the
      Burial Isle pit (point of no return). Visit all 148 pre-endgame maps and
@@ -47,11 +49,12 @@ session starts. Keep it updated at every major checkpoint.
     done. See `ACHIEVEMENT-FROM-CLOUDS-TO-DEPTHS.md`,
     `ACHIEVEMENT-LAST-5-OD-NUA.md`, `ACHIEVEMENT-EXPLORER.md`.
   - **Re-estimated remaining time with allowed `heal_party`/teleport
-    shortcuts:** From the Clouds to the Depths ~30–90 min; Last 5 Levels of Od
-    Nua ~45–90 min (add ~30–45 min if clearing levels 3–10); Explorer ~1–2 h;
-    main quest to Sun in Shadow/ending ~1.5–3 h. **Overall ~3.5–7 h gameplay**
-    (optimistic ~3 h; realistic ~4–6 h), roughly 1.5–2× wall-clock with agent
-    overhead.
+    shortcuts:** From the Clouds to the Depths ~30–90 min; **Middle 5 + Last 5
+    Levels of Od Nua together ~1.5–2.5 h** (add ~15–25 min for levels 3–5 to
+    reach level 6 → ~2–3 h total from current save); Explorer ~1–2 h; main
+    quest to Sun in Shadow/ending ~1.5–3 h. **Overall ~4–7.5 h gameplay**
+    (optimistic ~3.5 h; realistic ~5–6.5 h), roughly 1.5–2× wall-clock with
+    agent overhead.
 - Explorer progress at the "Twin Elms Access" save: **84 / 152** required maps
   visited (`AR_*.lvl` entries in save); 69 missing at that save (Elms' Reach is
   visited live but not yet saved). Keep the same game session running until

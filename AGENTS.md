@@ -207,8 +207,9 @@ recordings:
    and the Adra Dragon (Od Nua level 15). Both must be killed, never spared;
    kill both in the same game session to avoid the tracking bug. See
    `ACHIEVEMENT-FROM-CLOUDS-TO-DEPTHS.md`.
-2. **Last 5 Levels of Od Nua** — complete Endless Paths of Od Nua levels 11-15
-   (the Adra Dragon kill on level 15 overlaps with step 1). See
+2. **Middle 5 Levels of Od Nua** — complete Endless Paths of Od Nua levels 6-10.
+   **Last 5 Levels of Od Nua** — complete Endless Paths of Od Nua levels 11-15
+   (the Adra Dragon kill on level 15 overlaps with step 1). Both are tracked in
    `ACHIEVEMENT-LAST-5-OD-NUA.md`.
 3. **Explorer** — visit every map excluding The White March (152 required
    base-game maps). **Do this last**: the final four maps (Burial Isle, Breith
