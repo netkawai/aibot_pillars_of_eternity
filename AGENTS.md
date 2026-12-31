@@ -172,6 +172,14 @@ powershell -ExecutionPolicy Bypass -File .\levelup-all.ps1 -StartGame -Party "Ku
   single-character actions. Double-clicking Kusanagi's portrait is only for
   centering the camera, not for limiting who fights.
 
+## Context-reset progress rule (user request, 2026-12-30)
+
+- When context is nearly full (~95%), **write all current progress, save
+  filenames, quest/global state, open blockers, tooling gotchas and next
+  actions into `PROGRESS.md`**, commit/push it, then reset context / start a
+  fresh session and continue from `PROGRESS.md` until the game is cleared.
+- Keep `PROGRESS.md` updated at every major checkpoint even before the limit.
+
 ## Safety rules
 
 - **Never modify or delete the original save** (`...25089569...`); `poe-save.ps1 edit`
