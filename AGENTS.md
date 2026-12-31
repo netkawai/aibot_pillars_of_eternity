@@ -239,6 +239,13 @@ recordings:
   and leave quest/battle triggers broken. Only use a bridge shortcut when
   necessary and **confident it does not affect battle conditions/triggers**;
   otherwise do not use it.
+- **Faster normal travel (no bridge teleport):** press `D` to toggle **Fast
+  Mode** (1.8x movement speed outside combat; auto-disabled in combat) - the
+  HUD shows "Fast Mode Active"; press `S` for Slow Mode. Zoom out with `-`
+  (or `=` to zoom in), follow selected with `.`, select all with Backspace,
+  highlight interactables with Tab, and click far walkable path tiles / use
+  normal world-map transitions rather than walking map edge to map edge.
+  Toggle Fast Mode off before dialogue/triggers if unsure.
 - **Sky Dragon condition (verified lesson):** enter Temple of Hylea normally via
   Northweald -> upper-left ridge/stairs (clear ridge guardians, interact with
   `SI_Sky_Dragon_Ridge` / `Examinable_Hylea_North` using hammer and chisel to

@@ -34,6 +34,17 @@ session starts. Keep it updated at every major checkpoint.
   cutscene/conversation, then choose `4: [Attack] "Not if I kill you both."`.
   User accepts taking time; limit bridge teleports/shortcuts and travel
   normally when it could affect battle conditions/triggers.
+- **Faster normal travel:** `D` toggles Fast Mode (1.8x outside combat,
+  auto-disabled in combat; HUD shows "Fast Mode Active"); `S` slow mode;
+  `-`/`=` zoom; `.` follow selected; Backspace select all; Tab interactables;
+  use normal world map transitions and click far walkable path tiles.
+- Current live state after reload/teleport to Northweald ridge: party at
+  `(-2,-66)` among 2 Adragans, 3 Adra Beetles, 2 Stone Beetles (red hostile
+  rings) but `inCombat=False`, `paused=False`; Fast Mode toggled on via `D`
+  (screenshot `scenes/485-fast-mode-test.png`). No battle/recording active.
+  Next: start/clear the ridge fight normally, use hammer/chisel on
+  `SI_Sky_Dragon_Ridge` / `Examinable_Hylea_North`, enter Temple of Hylea via
+  normal stairs, walk into `Trigger_Dragon_Intro` at `(-1.2,5.4)`.
 - Bad Sky Dragon pre-battle recordings were stopped and deleted; no valid Sky
   Dragon battle recording yet and no win yet.
 - Anamenfath Bethwl conversation finished; `n_Twin_Elms_Access = 1` (free city
