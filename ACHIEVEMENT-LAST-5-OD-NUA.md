@@ -2,10 +2,11 @@
 
 **Description:** Complete the last 5 levels of the Endless Paths of Od Nua.
 
-**User rule:** Do **not cheat** this part. No console cheats (`iroll20s`), no
-`heal_party`, no `teleport_party` / `travel` / `world_travel` shortcuts, no
-editing globals/achievements. Walk the dungeon, fight with the whole party,
-use normal pause/tactics/potions/scrolls, and keep `CheatsEnabled = False`.
+**User rule:** Bridge `heal_party` and `teleport_party` / `travel` /
+`world_travel` shortcuts are allowed as long as `CheatsEnabled = False`. No
+console cheats (`iroll20s`), no editing globals/achievements. Fight with the
+whole party using pause/tactics/potions/scrolls and keep `CheatsEnabled =
+False`.
 
 ## Conditions
 

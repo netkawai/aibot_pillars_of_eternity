@@ -21,12 +21,15 @@ session starts. Keep it updated at every major checkpoint.
 - Anamenfath Bethwl conversation finished; `n_Twin_Elms_Access = 1` (free city
   access). Delemgan sisters Sîdha/Rîhenwn conversation finished: *The Assassin
   at Large* complete, **Council of Stars** stage 1, **Court of the Penitents**
-  stage 1. No cheating for achievements: use normal walking/doors/world map
-  and real combat (no bridge travel/teleport/heal_party/console shortcuts).
+  stage 1. Achievement rule: `heal_party` and `teleport_party` / `travel` /
+  `world_travel` shortcuts are allowed as long as `CheatsEnabled = False`; no
+  console `iroll20s` or save/global/achievement edits. Prefer normal travel and
+  real party combat for battles/recordings.
 - **New objective (2026-12-31, logical order verified):** before ending the
-  game, earn these achievements in this order, **without cheating** (no bridge
-  travel/teleport/heal_party/console shortcuts for this part; normal travel and
-  combat):
+  game, earn these achievements in this order. **User rule:** bridge
+  `heal_party` and `teleport_party` / `travel` / `world_travel` shortcuts are
+  allowed as long as `CheatsEnabled = False` (no console `iroll20s`, no
+  save/global/achievement edits):
   1. **From the Clouds to the Depths** — kill the Sky Dragon (Temple of Hylea)
      and the Adra Dragon (Od Nua level 15) in the same game session; never
      spare either dragon.

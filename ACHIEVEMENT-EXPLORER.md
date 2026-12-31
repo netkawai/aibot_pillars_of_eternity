@@ -2,9 +2,10 @@
 
 **Description:** Visit every map (excluding those in The White March).
 
-**User rule:** Do **not cheat** this part. Visit maps by normal gameplay
-(walking, doors, world-map travel unlocked by the story); do not use bridge
-`travel` / `world_travel` / `teleport_party` or console cheats to tick maps.
+**User rule:** Bridge `heal_party` and `teleport_party` / `travel` /
+`world_travel` shortcuts are allowed as long as `CheatsEnabled = False` (no
+console `iroll20s`, no save/global/achievement edits). Prefer normal gameplay
+travel (walking, doors, world map) when practical.
 
 ## Conditions
 

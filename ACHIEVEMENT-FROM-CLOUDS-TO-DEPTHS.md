@@ -2,9 +2,10 @@
 
 **Description:** Kill the sky dragon and adra dragon.
 
-**User rule:** Do **not cheat** this part. No console cheats, no `heal_party`,
-no teleports/world-travel shortcuts, no global edits. Fight both dragons with
-normal party tactics, pause, buffs, potions and scrolls.
+**User rule:** Bridge `heal_party` and `teleport_party` / `travel` /
+`world_travel` shortcuts are allowed as long as `CheatsEnabled = False`. No
+console cheats (`iroll20s`) or global/save/achievement edits. Fight both
+dragons with the whole party, pause, buffs, potions and scrolls.
 
 ## Conditions
 

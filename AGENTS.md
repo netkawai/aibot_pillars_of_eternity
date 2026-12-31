@@ -196,10 +196,12 @@ powershell -ExecutionPolicy Bypass -File .\levelup-all.ps1 -StartGame -Party "Ku
 ## Achievement goals before ending (user request, 2026-12-31)
 
 Before reaching the ending/credits, earn these three base-game achievements in
-the logical order (all are **no-cheat**: no console `iroll20s`, no
-`heal_party`, no `teleport_party` / `travel` / `world_travel` shortcuts, no
-global/achievement edits; travel by walking/doors/normal world map and fight
-with the whole party, pause, buffs, potions, scrolls):
+the logical order. **User rule (2026-12-31):** bridge `heal_party` and
+`teleport_party` / `travel` / `world_travel` shortcuts are allowed for this
+part **as long as `CheatsEnabled = False`** (no console `iroll20s`, no
+save/global/achievement edits). Prefer normal walking/doors/world map and real
+combat with the whole party, pause, buffs, potions, scrolls for battles and
+recordings:
 
 1. **From the Clouds to the Depths** — kill the Sky Dragon (Temple of Hylea)
    and the Adra Dragon (Od Nua level 15). Both must be killed, never spared;
