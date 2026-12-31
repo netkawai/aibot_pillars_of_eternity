@@ -2,6 +2,9 @@
 
 Last updated: 2026-12-30
 
+> **"Clear the game" means finish the story and reach the ending / credits**
+> (all main quests through Sun in Shadow / Thaos), **not** restarting the game.
+
 This file is the single place to resume from if context is reset or a new
 session starts. Keep it updated at every major checkpoint.
 

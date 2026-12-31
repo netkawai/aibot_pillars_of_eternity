@@ -174,10 +174,12 @@ powershell -ExecutionPolicy Bypass -File .\levelup-all.ps1 -StartGame -Party "Ku
 
 ## Context-reset progress rule (user request, 2026-12-30)
 
+- **"Clear the game" means reach the ending / credits** (finish all main
+  quests through Sun in Shadow / Thaos), **not** restarting the game.
 - When context is nearly full (~95%), **write all current progress, save
   filenames, quest/global state, open blockers, tooling gotchas and next
   actions into `PROGRESS.md`**, commit/push it, then reset context / start a
-  fresh session and continue from `PROGRESS.md` until the game is cleared.
+  fresh session and continue from `PROGRESS.md` until the ending is reached.
 - Keep `PROGRESS.md` updated at every major checkpoint even before the limit.
 
 ## Safety rules
