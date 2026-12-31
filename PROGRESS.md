@@ -8,6 +8,40 @@ Last updated: 2026-12-31
 This file is the single place to resume from if context is reset or a new
 session starts. Keep it updated at every major checkpoint.
 
+## FINAL STATUS (2026-12-31) — GAME COMPLETED
+
+- **Ending and end credits reached.** Party: Kusanagi, Aloth, Durance,
+  Grieving Mother, Sagani (+ Itumaak), Pallegina — all Level 12; stored Kana,
+  Hiravias, Edér all Level 12. Normal difficulty, achievements enabled,
+  `CheatsEnabled = False`.
+- **Achievements unlocked and confirmed by user:** From the Clouds to the
+  Depths; First 5 Levels of Od Nua; Middle 5 Levels of Od Nua; Last 5 Levels
+  of Od Nua; **Explorer** (`MapsVisited=152` at Sun in Shadow, user confirmed);
+  **Completed Act III** (user confirmed).
+- **Endgame route completed:** Burial Isle pit jump (Resolve 16 + dive for
+  Aloth) → Breith Eaman (Iovara left in her prison; Steps to the Wheel gained)
+  → Sun in Shadow 1 (Walk of Souls, Guardians' Dome, Wael, Court) → Sun in
+  Shadow 2 (The Court) → **Thaos + Woedica's Judge + Woedica's Headsman
+  defeated** → machine activated → ending slides → end credits → main menu.
+- **Final checkpoints in `%USERPROFILE%\Saved Games\Pillars of Eternity`:**
+  - `7cf283e943dd4ec2847761b4385110bd 18865464 SuninShadow.savegame`
+    (**Sun in Shadow 1**, MapsVisited=152, LevelsOfOdNua=15,
+    BaseGameDragonsKilled=2, CheatsEnabled=False) — Explorer checkpoint.
+  - `7cf283e943dd4ec2847761b4385110bd 18942995 SuninShadow.savegame`
+    (**Sun in Shadow Court**) — saved on level 1 before entering the Court.
+- **Final battle recording (kept, verified):**
+  `recordings/final-battle-thaos-full-quicktime.mp4` — 101,094,714 bytes,
+  1834.1 s (30.5 min), H.264 Main 1366x768 yuv420p + AAC-LC stereo 48 kHz,
+  faststart, audio mean -24.6 dB / max -0.5 dB. Starts at the Thaos dialogue
+  (first page), covers the whole fight with party visible, ending slides, all
+  credits (played at 4x/8x/32x in-game credits speed-up), and ends on the main
+  menu after credits.
+- **Side-quest note:** **The Trials of Durance failed as "too late"** (the
+  party passed the point of no return without finishing Durance's final
+  Woedica conversation). His epilogue shows him building a pyre. This cannot
+  be fixed from the endgame.
+- Historical notes below are retained for reference; the game is finished.
+
 ## Current game state
 
 - **Latest save / live checkpoint (2026-12-31 11:21):** **Od Nua Level 7 Normal**
@@ -313,15 +347,11 @@ In progress:
 
 ## Immediate next actions
 
-1. **Explorer (last achievement):** visit all remaining pre-endgame maps
-   (**101/152 visited, 51 missing**; all Od Nua 1–15 done). Prefer normal
-   doors/walking/world map; avoid bridge teleport into enemy/NPC interiors
-   where possible. Track `.lvl` entries from the save after each batch and
-   diff against the 152-map list. Do not jump into the Burial Isle pit until
-   all 148 pre-endgame maps are done.
-2. **Court of the Penitents / Sun in Shadow:** after all pre-endgame maps are
-   done, jump into Burial Isle pit (Hylea's aid protects the party) -> Breith
-   Eaman -> Sun in Shadow 1/2 (Explorer should pop before final boss) ->
-   defeat Thaos -> ending/credits.
-3. Save final checkpoint; verify `CheatsEnabled = False`, achievements enabled;
-   update `PROGRESS.md` and docs; commit/push.
+**None — the game is complete (ending + credits reached, all planned
+achievements unlocked and confirmed).** If revisiting the game, load the
+**Sun in Shadow 1** checkpoint (`...18865464 SuninShadow.savegame`) or the
+**Sun in Shadow Court** checkpoint (`...18942995 SuninShadow.savegame`); both
+have `CheatsEnabled = False`, all 9 characters Level 12, and `MapsVisited=152`.
+The final Thaos recording is `recordings/final-battle-thaos-full-quicktime.mp4`.
+(Optional only: Trials of Durance would require loading a save from before the
+Burial Isle pit jump.)

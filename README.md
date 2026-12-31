@@ -1,15 +1,16 @@
 # Pillars of Eternity — save data, gamebot & progress notes
 
-Status (2026-12-31): game installed (Steam app 291650, base game only, build
-26435298); 2017-lineage save progressed to Chapter 3 with the requested
-6-person Level-12 party. **From the Clouds to the Depths unlocked** (Sky +
-Adra Dragon killed), **Middle 5 Levels of Od Nua unlocked** (confirmed by
-user), and **all 15 Od Nua maps visited** (`LevelsOfOdNua=15` in save **Od Nua
-Level 7 Normal**) — **Last 5 Levels of Od Nua confirmed unlocked by user
-(11:24 AM, 2026-12-31)**. Remaining: **Explorer** (101/152 maps), then the
-ending. See [`PROGRESS.md`](PROGRESS.md)
-for the current save/checkpoint and exact state. Gamebot engine + save editor +
-BepInEx plugin built; scenes recorded.
+Status (2026-12-31): **GAME COMPLETED — ending and end credits reached** with
+the requested 6-person Level-12 party. All planned achievements unlocked and
+confirmed: **From the Clouds to the Depths**, **First 5 Levels of Od Nua**,
+**Middle 5 Levels of Od Nua**, **Last 5 Levels of Od Nua**, **Explorer**
+(`MapsVisited=152`, confirmed by user), and **Completed Act III** (confirmed by
+user). Final battle (Thaos + Woedica's Judge + Headsman) won, ending slides
+and credits played through. The full final-battle recording (from the Thaos
+dialogue through the end of credits, with party visible and game audio) is
+kept at `recordings/final-battle-thaos-full-quicktime.mp4`. See
+[`PROGRESS.md`](PROGRESS.md) for the final save/checkpoint and exact state.
+Gamebot engine + save editor + BepInEx plugin built; scenes recorded.
 
 ## Documents
 

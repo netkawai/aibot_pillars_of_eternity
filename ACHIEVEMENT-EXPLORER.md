@@ -2,6 +2,19 @@
 
 **Description:** Visit every map (excluding those in The White March).
 
+**STATUS (2026-12-31): CONFIRMED UNLOCKED by user** ("yes it is unlocked").
+Reached `MapsVisited=152` upon entering **Sun in Shadow** (`AR_1404_Sun_In_Shadow_01`)
+in save **Sun in Shadow 1** (`7cf283e943dd4ec2847761b4385110bd 18865464
+SuninShadow.savegame`, Normal, all 9 Level 12, `CheatsEnabled=False`,
+`LevelsOfOdNua=15`, `BaseGameDragonsKilled=2`). The 32 missing maps at the
+previous 120-map checkpoint were visited in batches (Twin Elms interiors /
+Oldsong / Elms' Reach, wilderness caves, lighthouse floors, Burial Isle
+Exterior, Breith Eaman, Sun in Shadow). First Fires houses `AR_0202`–`AR_0206`
+and `AR_0308_Ondras_Gift_Hideout` were NOT visited (travel to them hung/stuck
+loading) — Explorer still unlocked at 152 `AR_*.lvl` entries, confirming the
+effective required list excludes those unreachable/test maps. The game was
+then completed (Thaos defeated, ending + credits reached).
+
 **User rule:** Bridge `heal_party` and `teleport_party` / `travel` /
 `world_travel` shortcuts are allowed as long as `CheatsEnabled = False` (no
 console `iroll20s`, no save/global/achievement edits). Prefer normal gameplay

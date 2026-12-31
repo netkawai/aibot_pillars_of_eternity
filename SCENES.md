@@ -142,3 +142,34 @@ Level 7 Normal**, `...18598998 EndlessPathsofOdNuaLevel7.savegame`, Normal,
 around 11:24 AM (2026-12-31)**. Level 13 central door opened with the two
 spirit clues; Spirit of Od Nua on level 14 resolved peacefully (no fight).
 Explorer progress 101/152 maps.
+
+## Endgame & final battle recording (2026-12-31)
+
+- **Explorer confirmed unlocked by user** after entering **Sun in Shadow**
+  (`MapsVisited=152`, save **Sun in Shadow 1** `...18865464
+  SuninShadow.savegame`, Normal, `CheatsEnabled=False`). **Completed Act III
+  confirmed unlocked by user** after the Burial Isle pit jump / Breith Eaman.
+- **Endgame path:** Burial Isle pit (Resolve 16 + dive for Aloth) → Breith
+  Eaman (Iovara dialogue, left in her prison, gained Steps to the Wheel) →
+  Sun in Shadow 1 (Walk of Souls, Guardians' Dome, Wael, Court) → Sun in
+  Shadow 2 (The Court) → Thaos.
+- **Final battle won:** **Thaos + Woedica's Judge + Woedica's Headsman**
+  defeated with the whole party (Kusanagi, Aloth, Durance, Grieving Mother,
+  Sagani + Itumaak, Pallegina) visible on screen. Then explored Thaos' soul,
+  activated the machine, watched ending slides and **end credits**, returned
+  to the main menu.
+- **Final battle recording (special user requirement):**
+  `recordings/final-battle-thaos-full-quicktime.mp4` — recording started at
+  the beginning of the **dialogue with Thaos** and ran continuously through
+  the dialogue, entire battle, victory, ending slides, and **all the way to
+  the end of the end credits** (credits sped up in-game with the credits
+  speed button to 4x/8x/32x). Verified: H.264 Main 1366x768 yuv420p, AAC-LC
+  stereo 48 kHz, faststart, 1834.1 s (30.5 min), 101,094,714 bytes, audio
+  mean -24.6 dB / max -0.5 dB. Final frame shows the main menu after credits;
+  checked frames show Thaos dialogue, battle with party visible, and credits.
+- Screenshots: `scenes/1014`–`1215` cover Burial Isle, Breith Eaman, Iovara,
+  Sun in Shadow, Thaos fight, ending slides, credits; `scenes/rec-check-*.png`
+  and `1216`/`1217` are recording verification frames.
+- **Side quest:** *The Trials of Durance* failed as "too late" (endgame
+  reached without his final Woedica conversation); Durance's epilogue shows
+  him building a pyre.

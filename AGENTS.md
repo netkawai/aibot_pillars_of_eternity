@@ -124,6 +124,25 @@ powershell -ExecutionPolicy Bypass -File .\levelup-all.ps1 -StartGame -Party "Ku
   updated accordingly; old files can be re-encoded with ffmpeg.
 - Also note this requirement in `SCENES.md` when the next battle is recorded.
 
+## Final battle (Thaos) recording — special user requirement (2026-12-31)
+
+- **Only for the final battle against Thaos**, start the video+audio recording
+  **at the beginning of the dialogue with Thaos** (before the fight starts) and
+  keep recording continuously **through the entire battle, victory, ending
+  narration, and all the way to the end of the end credits**. Do not stop
+  recording at victory or when combat ends — the recording must include the
+  end credits.
+- **Make sure all party characters are visible** for the final battle: center
+  the camera on the party/action (double-click Kusanagi's portrait or use
+  `focus_camera`) and keep the whole party in view during the fight.
+- Keep the recording **video + game audio**, QuickTime-compatible (H.264 Main
+  level 4.0 yuv420p + AAC-LC stereo 48 kHz, `+faststart`), finalized before
+  verifying; verify with ffprobe/volumedetect and check that the final frames
+  show the end credits.
+- Save the finished clip in `recordings/` with a clear name (e.g.
+  `final-battle-thaos-full-quicktime.mp4`) and note it in `SCENES.md` /
+  `PROGRESS.md`.
+
 ## Party-death analysis rule (user request, 2026-12-30)
 
 - Whenever the party dies/wipes in a battle, **create/update a markdown
@@ -219,8 +238,7 @@ recordings:
    Nua maps 1–15 visited. Level 13 central door was opened with the two spirit
    clues (`b_Eng_Word_1`/`b_Eng_Word_2`) and option "I am enemy to Od Nua...";
    Guardian of Od Nua defeated and recorded; Spirit of Od Nua on level 14
-   peacefully resolved (no fight). Remaining achievement: Explorer (101/152
-   maps, 51 missing).
+   peacefully resolved (no fight).
    - **Od Nua achievement tracking lesson (verified in game assembly/save):**
      `AchievementTracker` state (`m_trackedAchievementStatCount`,
      `m_trackedUniqueValues`) is serialized in `MobileObjects.save` inside the
@@ -240,7 +258,25 @@ recordings:
    Eaman, Sun in Shadow 1 & 2) are in the point-of-no-return endgame area, so
    visit all 148 pre-endgame maps and finish steps 1-2 before jumping into the
    Burial Isle pit; Explorer should pop in Sun in Shadow before the final boss.
-   See `ACHIEVEMENT-EXPLORER.md`.
+   See `ACHIEVEMENT-EXPLORER.md`. **Status (2026-12-31): CONFIRMED UNLOCKED
+   by user** after entering **Sun in Shadow** (`MapsVisited=152` in save
+   **Sun in Shadow 1**, `...18865464 SuninShadow.savegame`; user confirmed
+   "yes it is unlocked").
+4. **Completed Act III — CONFIRMED UNLOCKED by user (2026-12-31)** after
+   jumping into the Burial Isle pit (Resolve 16 + dive for Aloth) and reaching
+   **Breith Eaman**.
+5. **Endgame completed (2026-12-31):** talked to Iovara (left her in her
+   prison, gained Steps to the Wheel), cleared Breith Eaman, traversed Sun in
+   Shadow 1 (Walk of Souls, Guardians' Dome, Wael, Court) and Sun in Shadow 2
+   (The Court), defeated **Thaos + Woedica's Judge + Woedica's Headsman**,
+   activated the machine, watched the ending slides and **end credits**, and
+   returned to the main menu. Final battle recorded from the Thaos dialogue
+   through the end credits with the party visible:
+   `recordings/final-battle-thaos-full-quicktime.mp4` (H.264 Main 1366x768
+   yuv420p + AAC-LC stereo 48 kHz, 30.5 min, audio mean -24.6 dB / max -0.5 dB).
+   - Note: **The Trials of Durance failed as "too late"** (endgame point of no
+     return reached without finishing his final Woedica conversation; his
+     epilogue shows him building a pyre). Nothing could be done after the pit.
 
 - Keep the **same game session running** until these achievements pop; avoid
   exiting/restarting the game (achievement tracking can reset) and avoid
