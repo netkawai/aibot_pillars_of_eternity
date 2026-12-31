@@ -868,6 +868,19 @@ namespace PoEBot
                     catch (Exception ex) { return "{\"ok\":false,\"error\":" + Json.Str(ex.Message) + "}"; }
                 }
 
+                case "world_travel":
+                {
+                    if (a.Length < 2) throw new Exception("usage: world_travel <scene|path|name>");
+                    if (UIWorldMapManager.Instance == null) throw new Exception("world map manager not available");
+                    MapData map = FindMap(a[1]);
+                    if (map == null) throw new Exception("map not found: " + a[1]);
+                    string targetScene = map.SceneName ?? "";
+                    string targetName = "";
+                    try { targetName = map.DisplayName.GetText() ?? ""; } catch { }
+                    UIWorldMapManager.Instance.DoTransition(targetScene, map.MapTag ?? "world");
+                    return "{\"ok\":true,\"traveling\":true,\"scene\":" + Json.Str(targetScene) + ",\"area\":" + Json.Str(targetName) + "}";
+                }
+
                 case "focus_camera":
                 {
                     try

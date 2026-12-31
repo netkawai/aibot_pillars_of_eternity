@@ -3,6 +3,53 @@
 This file records party wipes, the reason for each loss, and the next
 **cheat-free** strategy to avoid repeating it.
 
+## 2026-12-30 — Rogue Forge Knight at Crucible Keep steps (First Fires)
+
+### What happened
+
+- After finishing the Anslög's Compass ambush and talking to Aranroed
+  (Winds of Steel stage 3), the party was sent back to Crucible Keep.
+- Travelling directly into First Fires via the bridge spawned the party at
+  the Crucible Keep steps where a rogue **Forge Knight** (level 6, 624 HP)
+  waits. The encounter triggered immediately.
+- The bridge travel did not initialise the scene's movement/AI properly, and
+  the game was left running while a save/load workaround was attempted. The
+  party stood idle while the Forge Knight attacked; without the pause/heal
+  loop, the party was knocked out/died ("The party has died.").
+- Earlier in the same encounter the party had also been left idle in the same
+  way because direct `travel` bypassed the normal scene transition.
+
+### Why the party lost
+
+1. **Direct bridge travel into a hostile trigger** spawned the party at the
+   encounter with AI/navmesh not properly initialised.
+2. **Party AI did not engage**, so the Forge Knight got free hits while the
+   party stood still.
+3. The game was **not paused immediately** and no camera/selection/heal loop
+   was active while the save/load workaround was running.
+4. Forge Knights are sturdy constructs (624 HP, high DR) — a single one is
+   harmless to a prepared level-12 party, but only if the party actually
+   attacks and is kept healed.
+
+### Next strategy to avoid this (without cheats)
+
+- **Enter First Fires/Crucible Keep through the normal world-map/area
+  transition**, or after any bridge travel immediately pause (`Space`),
+  center the camera (double-click a portrait), `select_all`, and confirm the
+  party AI is attacking before unpausing for longer than a second.
+- **Never leave an unpaused encounter unattended** while doing file/save
+  operations; pause first.
+- Use the full party: pre-buff (Blessing, Armor of Faith, Zealous Focus/
+  Endurance), open with Aloth's shock/AoE (Chain Lightning, Crackling Bolt,
+  Ninagauth's Freezing Pillar/Torrent of Flame) and Grieving Mother's
+  raw/psychic damage (Mind Lance, Disintegrate) plus Ringleader/Amplified Wave
+  control; focus the Forge Knight with all six + Itumaak; keep Durance back
+  for healing/revival; drink healing/endurance potions and use scrolls if
+  needed.
+- For the rest of Crucible Keep (3 + 4 + 4 more rogue Forge Knights), rest and
+  restock consumables first, clear rooms one at a time from doorways, and
+  record the battles with video + audio.
+
 ## 2026-12-30 — The Battle of Yenwood Field (first attempt)
 
 ### What happened

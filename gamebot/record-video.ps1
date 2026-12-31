@@ -43,7 +43,7 @@ if ($Action -eq 'Worker') {
     $psi.FileName = $ff
     $audioArgs = ''
     if ($AudioDevice) {
-        $audioArgs = (' -f dshow -i "audio={0}" -c:a aac -b:a 128k -ac 2 -ar 48000' -f $AudioDevice)
+        $audioArgs = (' -f dshow -i "audio={0}" -af "loudnorm=I=-18:TP=-1.5:LRA=11" -c:a aac -b:a 128k -ac 2 -ar 48000' -f $AudioDevice)
     }
     $psi.Arguments = ('-y -hide_banner -loglevel warning -f gdigrab -framerate {0} -i "title={1}"{2} -c:v libx264 -preset ultrafast -crf 23 -pix_fmt yuv420p -movflags +faststart "{3}"' -f $Fps, $Title, $audioArgs, $Output)
     $psi.UseShellExecute = $false
