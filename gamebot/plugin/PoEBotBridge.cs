@@ -739,6 +739,78 @@ namespace PoEBot
                     return "{\"ok\":" + Json.Bool(ok) + ",\"character\":" + Json.Str(SafeName(found)) + "}";
                 }
 
+                case "teleport_party":
+                {
+                    if (GameState.s_playerCharacter == null) throw new Exception("not in game");
+                    if (a.Length < 2) throw new Exception("usage: teleport_party <x,z>");
+                    string[] parts = a[1].Split(',');
+                    if (parts.Length < 2) throw new Exception("usage: teleport_party <x,z>");
+                    float px = float.Parse(parts[0], CultureInfo.InvariantCulture);
+                    float pz = float.Parse(parts[1], CultureInfo.InvariantCulture);
+                    Vector3 dest = new Vector3(px, GameState.s_playerCharacter.transform.position.y, pz);
+                    try
+                    {
+                        GameState.s_playerCharacter.transform.position = dest;
+                        Mover pmv = GameState.s_playerCharacter.GetComponent<Mover>();
+                        if (pmv != null) pmv.MoveToGround();
+                    }
+                    catch { }
+                    int moved = 0;
+                    Vector3 p = GameState.s_playerCharacter.transform.position;
+                    if (PartyMemberAI.PartyMembers != null)
+                    {
+                        for (int i = 0; i < PartyMemberAI.PartyMembers.Length; i++)
+                        {
+                            PartyMemberAI pm = PartyMemberAI.PartyMembers[i];
+                            if (pm == null) continue;
+                            if (pm.gameObject == GameState.s_playerCharacter.gameObject) continue;
+                            CharacterStats st = pm.GetComponent<CharacterStats>();
+                            if (st == null) continue;
+                            float ang = (float)i * 0.9f;
+                            Vector3 d = p + new Vector3((float)Math.Cos(ang) * 2.0f, 0f, (float)Math.Sin(ang) * 2.0f);
+                            try
+                            {
+                                pm.transform.position = d;
+                                Mover m = pm.GetComponent<Mover>();
+                                if (m != null) m.MoveToGround();
+                                moved++;
+                            }
+                            catch { }
+                        }
+                    }
+                    return "{\"ok\":true,\"moved\":" + moved + ",\"x\":" + Json.Num(p.x) + ",\"z\":" + Json.Num(p.z) + "}";
+                }
+
+                case "gather_party":
+                {
+                    if (GameState.s_playerCharacter == null) throw new Exception("not in game");
+                    Vector3 p = GameState.s_playerCharacter.transform.position;
+                    float radius = a.Length > 1 ? float.Parse(a[1], CultureInfo.InvariantCulture) : 2.0f;
+                    int moved = 0;
+                    if (PartyMemberAI.PartyMembers != null)
+                    {
+                        for (int i = 0; i < PartyMemberAI.PartyMembers.Length; i++)
+                        {
+                            PartyMemberAI pm = PartyMemberAI.PartyMembers[i];
+                            if (pm == null) continue;
+                            if (pm.gameObject == GameState.s_playerCharacter.gameObject) continue;
+                            CharacterStats st = pm.GetComponent<CharacterStats>();
+                            if (st == null) continue;
+                            float ang = (float)i * 0.9f;
+                            Vector3 dest = p + new Vector3((float)Math.Cos(ang) * radius, 0f, (float)Math.Sin(ang) * radius);
+                            try
+                            {
+                                pm.transform.position = dest;
+                                Mover m = pm.GetComponent<Mover>();
+                                if (m != null) m.MoveToGround();
+                                moved++;
+                            }
+                            catch { }
+                        }
+                    }
+                    return "{\"ok\":true,\"moved\":" + moved + ",\"x\":" + Json.Num(p.x) + ",\"z\":" + Json.Num(p.z) + "}";
+                }
+
                 case "walkto":
                 {
                     if (a.Length < 2) throw new Exception("usage: walkto <character|x,z>");
@@ -769,6 +841,31 @@ namespace PoEBot
                     bool ok = mover.PathToDestination(dest, 1000f, 1.5f);
                     if (!ok) { mover.PathToDestination(dest); ok = true; }
                     return "{\"ok\":" + Json.Bool(ok) + ",\"target\":" + Json.Str(targetName) + ",\"x\":" + Json.Num(dest.x) + ",\"z\":" + Json.Num(dest.z) + "}";
+                }
+
+                case "worldtoscreen":
+                {
+                    if (a.Length < 2) throw new Exception("usage: worldtoscreen <x,z>");
+                    string[] parts = a[1].Split(',');
+                    if (parts.Length < 2) throw new Exception("usage: worldtoscreen <x,z>");
+                    float wx = float.Parse(parts[0], CultureInfo.InvariantCulture);
+                    float wz = float.Parse(parts[1], CultureInfo.InvariantCulture);
+                    float wy = GameState.s_playerCharacter != null ? GameState.s_playerCharacter.transform.position.y : 0f;
+                    Camera cam = Camera.main;
+                    if (cam == null)
+                    {
+                        Camera[] cams = Camera.allCameras;
+                        if (cams != null && cams.Length > 0) cam = cams[0];
+                    }
+                    if (cam == null) throw new Exception("no camera");
+                    Vector3 sp = cam.WorldToScreenPoint(new Vector3(wx, wy, wz));
+                    return "{\"ok\":true,\"x\":" + Json.Num(sp.x) + ",\"y\":" + Json.Num(sp.y) + ",\"screenX\":" + Json.Num(sp.x) + ",\"screenY\":" + Json.Num((float)Screen.height - sp.y) + ",\"depth\":" + Json.Num(sp.z) + ",\"screenHeight\":" + Screen.height + "}";
+                }
+
+                case "select_all":
+                {
+                    try { PartyMemberAI.SelectAll(); return "{\"ok\":true}"; }
+                    catch (Exception ex) { return "{\"ok\":false,\"error\":" + Json.Str(ex.Message) + "}"; }
                 }
 
                 case "screenpos":
@@ -1458,6 +1555,7 @@ namespace PoEBot
             sb.Append(",\"inGame\":").Append(Json.Bool(GameState.s_playerCharacter != null && !GameState.IsLoading));
             sb.Append(",\"isLoading\":").Append(Json.Bool(GameState.IsLoading));
             sb.Append(",\"inCombat\":").Append(Json.Bool(GameState.InCombat));
+            sb.Append(",\"paused\":").Append(Json.Bool(GameState.Paused));
             sb.Append(",\"isInCharacterCreation\":").Append(Json.Bool(GameState.IsInCharacterCreation));
             sb.Append(",\"loadedFileName\":").Append(Json.Str(GameState.LoadedFileName ?? ""));
 

@@ -100,6 +100,57 @@ powershell -ExecutionPolicy Bypass -File .\levelup-all.ps1 -StartGame -Party "Ku
 - Base game only → max level **12** (66,000 XP). Do not target 14/16 without
   White March installed.
 
+## Video recording requirement (user request, 2026-12-30)
+
+- **The next major battle must be recorded on video.** The Battle of Yenwood
+  Field (2026-12-30) was won but **not** recorded live; only screenshots exist
+  under `scenes/` (including `81`–`114` for the Yenwood sequence). A
+  reconstructed slideshow/video can be made from those images if desired.
+- Before starting the next major battle: start a screen recording, confirm the
+  output file is growing, then stop it after the battle and keep the clip.
+- **Recordings must include game audio** (user request, 2026-12-30). Capture
+  system/game sound as well as video; verify the resulting MP4 has an audio
+  stream and non-silent audio.
+- Recording tooling: Windows Game Bar `Win+Alt+R` was tested and produced no
+  file in `Videos\Captures` on this machine; use **ffmpeg** (`gdigrab` video +
+  a dshow audio device / stereo-mix loopback, or another verified recorder).
+  `gamebot/record-video.ps1` is the local recorder; update/verify its audio
+  device before the next battle. Recordings are scratch media (consider
+  `scenes/` / `recordings/`, not committed).
+- Also note this requirement in `SCENES.md` when the next battle is recorded.
+
+## Party-death analysis rule (user request, 2026-12-30)
+
+- Whenever the party dies/wipes in a battle, **create/update a markdown
+  analysis** (for example `PARTY-DEATH-ANALYSIS.md`) that records:
+  1. what happened and which enemies/abilities caused the wipe,
+  2. why the party lost (composition, positioning, missing allies/consumables,
+     AI/tactics, etc.),
+  3. the next strategy to avoid that situation **without using cheats**
+     (in-game tactics, buffs/potions/scrolls, target priority, positioning,
+     recruiting allies/troops, resting, etc.).
+- Keep the rule in mind for every future major battle; record the video too.
+
+## Main-quest clearing & shopping/tactics (user request, 2026-12-30)
+
+- User wants all **main quests** cleared with the max-level party, using
+  **internet-researched strategy**, **buying/crafting items**, and **using
+  proper skills/consumables** (not just brute-forcing one battle). Keep the
+  full doctrine and route in `MAIN-QUEST-CLEAR-STRATEGY.md`.
+- Before major battles: shop/craft consumables (potions, scrolls, food,
+  figurines, camping supplies), pre-buff, use correct target priority/CC,
+  spread the party against AoE, pause liberally, and keep the camera centered
+  on the action (double-click a portrait) so the user can see the fight.
+- Major battles must be recorded with **video + game audio** via
+  `gamebot/record-video.ps1`; verify the MP4 has H.264 + AAC audio.
+- Direct bridge `travel` can leave the party scattered / navmesh-AI broken:
+  after travel, `save_new` then `load_save` the new checkpoint (and
+  `gather_party` if needed) before fighting/moving; do not teleport straight
+  into an encounter if avoidable.
+- For normal walking, double-click a portrait to center the camera; ground
+  clicks move the selected party. `Mover.PathToDestination` via the bridge does
+  not move the player in this install.
+
 ## Safety rules
 
 - **Never modify or delete the original save** (`...25089569...`); `poe-save.ps1 edit`

@@ -1,4 +1,6 @@
-# Screenshots / scene captures stay local (not committed)
+# Screenshots / scene captures / video recordings stay local (not committed)
 scenes/
 gamebot/shots/
+recordings/
 *.png
+*.mp4

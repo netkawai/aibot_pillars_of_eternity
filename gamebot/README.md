@@ -16,6 +16,7 @@ the fly with `Add-Type` — no Python, Node, Java or installer needed.
 | `plugin/build.ps1` | Compiles `PoEBotBridge.dll` with .NET Framework `csc.exe` and installs it into `BepInEx\plugins\PoEBotBridge\` |
 | `levelup-all.ps1` | One-shot script: start game → Continue → apply ideal level-12 builds to all 9 characters → optional `-Party` swap → verify → save new game |
 | `LEVEL12-BUILDS.md` | The ideal attributes/skills/picks/masteries applied to every character |
+| `record-video.ps1` | Start/stop ffmpeg screen recording of the game with **game audio** (gdigrab video + Stereo Mix AAC); writes `../recordings/*.mp4` |
 | `scripts/` | JSON bot scripts (`launch.json`, `console-fallback.json`) |
 | `shots/` | Scratch screenshots from `bot.ps1 screenshot` (not tracked) |
 
