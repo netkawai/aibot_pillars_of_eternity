@@ -10,11 +10,26 @@ session starts. Keep it updated at every major checkpoint.
 
 ## Current game state
 
-- Latest save: **Act 2 Complete** (`...18135677 AedelwanBridge.savegame`),
-  **Chapter 3**, **Aedelwan Bridge**, Normal, all 9 characters Level 12,
+- Latest save: **Twin Elms Access** (`...18139748 PassageoftheSix.savegame`),
+  **Chapter 3**, **Passage of the Six**, Normal, all 9 characters Level 12,
   achievements enabled, `CheatsEnabled = False`.
-- Current live position: **Passage of the Six** (`AR_1102_Hearthsong_Passage`),
-  Twin Elms/Hearthsong, Chapter 3, not in combat.
+- Current live position: **Elms' Reach** (`AR_1301_Twin_Elms_Exterior`),
+  in conversation with the delemgan sisters Sîdha and Rîhenwn near Teir Evron
+  (`Trigger_Script_Dryad_Scene` at `(-29.3,5.6)`), not in combat. Anamenfath
+  Bethwl conversation finished; `n_Twin_Elms_Access = 1` (free city access),
+  quest *The Assassin at Large* stage 1.
+- **New objective (2026-12-31):** before ending the game, earn **Explorer**,
+  **Last 5 Levels of Od Nua**, and **From the Clouds to the Depths** (in that
+  order), **without cheating** (no bridge travel/teleport/heal_party/console
+  shortcuts for this part; normal travel and combat). Prioritize
+  **Court of the Penitents** up to the Burial Isle pit, but do **not** jump in
+  (point of no return) until the pre-endgame maps, Od Nua levels 11-15, and
+  both dragon kills are complete. See `ACHIEVEMENT-EXPLORER.md`,
+  `ACHIEVEMENT-LAST-5-OD-NUA.md`, `ACHIEVEMENT-FROM-CLOUDS-TO-DEPTHS.md`.
+- Explorer progress at the "Twin Elms Access" save: **84 / 152** required maps
+  visited (`AR_*.lvl` entries in save); 69 missing at that save (Elms' Reach is
+  visited live but not yet saved). Keep the same game session running until
+  the achievements pop.
 - Useful recent checkpoints (in `%USERPROFILE%\Saved Games\Pillars of Eternity`):
   - `...17878221 Yenwood.savegame` — **Yenwood Cleared** (Yenwood battle won)
   - `...17895160 TowerLevel3.savegame` — **Heritage Hill Complete**

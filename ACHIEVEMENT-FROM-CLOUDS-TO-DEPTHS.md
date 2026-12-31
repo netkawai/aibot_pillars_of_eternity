@@ -1,0 +1,62 @@
+# Achievement: From the Clouds to the Depths
+
+**Description:** Kill the sky dragon and adra dragon.
+
+**User rule:** Do **not cheat** this part. No console cheats, no `heal_party`,
+no teleports/world-travel shortcuts, no global edits. Fight both dragons with
+normal party tactics, pause, buffs, potions and scrolls.
+
+## Conditions
+
+- **MISSABLE:** Both dragons must be **killed in battle**. Any dialogue choice
+  that lets a dragon stay/leave/be spared voids the achievement.
+- **Sky Dragon:** Temple of Hylea (`AR_1204_Oldsong_The_Nest`), reached via the
+  upper-left stairs in Northweald (`AR_0812_Twin_Elms_Northweald`; use hammer
+  and chisel on the boulder). Quest: *The Nest Above the Clouds* (from Hylea
+  at Teir Evron or Casfath/Onwen in Oldsong). At the dragon, choose the attack
+  dialogue option; do not choose the peaceful "you should stay" path.
+- **Adra Dragon (Sefyra):** Endless Paths of Od Nua Level 15
+  (`AR_1015_Od_Nua_Dragon`), quest *The Master Below*. Do not accept the
+  peaceful/talk-down resolution; agreeing to help her first to position the
+  party is fine, then kill her.
+- **Tracking bug warning:** Achievement tracking can fail if the game is
+  exited/restarted between the two dragon kills. Keep the **same game session
+  running** and kill both before quitting. Do both after Explorer/Last 5 levels
+  prep so they can be finished back-to-back.
+- Killing the Sky Dragon gives **Hylea's favor** for *Court of the Penitents*
+  (safe jump into the Burial Isle pit), so it fits naturally with the main
+  quest plan.
+
+## Strategy
+
+### Sky Dragon (Temple of Hylea)
+
+- Level 12 party; pre-buff with fire/lightning resistance food and potions,
+  spread the party against breath/stun AoE, use summons/figurines and healing
+  potions/spells.
+- Dragon is immune to Freezing and Corrosive damage and has high DR; use
+  physical/slashing and other damage types. It is **not immune to paralysis**;
+  use paralysis scrolls/spells and focus fire.
+- Kill the Wind/Water Blights and the wurmling as needed; keep Durance healing,
+  Aloth/Grieving Mother controlling, Pallegina/Kusanagi tanking, Sagani+Itumaak
+  ranged damage.
+- Loot: Godansthunyr, Pensiavi mes Rei, Willbreaker, 2 Sky Dragon Eyes. Then
+  report to Hylea at Teir Evron (killed dragon option) for her favor.
+- Record the fight with video+audio, centered camera, whole party, through
+  victory/quest update.
+
+### Adra Dragon (Od Nua Level 15)
+
+- One of the hardest base-game fights. Clear levels 11-14 first; prepare
+  Major Endurance potions (everyone, more on tanks), 10-15 Scrolls of
+  Paralysis, 10+ Scrolls of Maelstrom, Prayer Against Fear, fire/corrode
+  resistance, Beast Slayer, best high-DR gear, summons/figurines, camping rest
+  before descending.
+- During dialogue, agreeing to help her buys time; position party around the
+  dragon (melee front/back, ranged spread out of tail reach), save, then
+  attack. Alternatively trigger via Xaurips and kill adds first.
+- Alternate paralysis scrolls every ~5s, Maelstrom for damage, focus adds
+  (Adragans) when they join, use potions/spells manually and pause often.
+- Kill her, loot dragon scales/eggs/hoard, complete *The Master Below* and
+  *Last 5 Levels of Od Nua*; the achievement should unlock after both dragons
+  are dead.

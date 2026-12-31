@@ -193,6 +193,34 @@ powershell -ExecutionPolicy Bypass -File .\levelup-all.ps1 -StartGame -Party "Ku
   winning phase is better than a long clip with no win scene.
 - Also delete recordings where the party died or characters are not visible.
 
+## Achievement goals before ending (user request, 2026-12-31)
+
+Before reaching the ending/credits, earn these three base-game achievements in
+this order (all are **no-cheat**: no console `iroll20s`, no `heal_party`, no
+`teleport_party` / `travel` / `world_travel` shortcuts, no global/achievement
+edits; travel by walking/doors/normal world map and fight with the whole party,
+pause, buffs, potions, scrolls):
+
+1. **Explorer** — visit every map excluding The White March (152 required
+   base-game maps). See `ACHIEVEMENT-EXPLORER.md`.
+2. **Last 5 Levels of Od Nua** — complete Endless Paths of Od Nua levels 11-15
+   (includes killing the Adra Dragon on level 15). See
+   `ACHIEVEMENT-LAST-5-OD-NUA.md`.
+3. **From the Clouds to the Depths** — kill the Sky Dragon (Temple of Hylea)
+   and the Adra Dragon (Od Nua level 15). Both must be killed, never spared;
+   kill both in the same game session to avoid the tracking bug. See
+   `ACHIEVEMENT-FROM-CLOUDS-TO-DEPTHS.md`.
+
+- Keep the **same game session running** until these achievements pop; avoid
+  exiting/restarting the game (achievement tracking can reset) and avoid
+  loading old saves that lose visited `.lvl` entries.
+- **Prioritize `Court of the Penitents` as far as possible** while keeping all
+  three achievements achievable: gain a god's favor, visit Burial Isle, reach
+  the pit. **Do not jump into the Burial Isle pit** (point of no return) until
+  all pre-endgame Explorer maps, Od Nua levels 11-15, and both dragon kills are
+  done. After jumping, visit Breith Eaman / Sun in Shadow 1 / Sun in Shadow 2
+  to finish Explorer, then finish the game.
+
 ## Context-reset progress rule (user request, 2026-12-30)
 
 - **"Clear the game" means reach the ending / credits** (finish all main
