@@ -262,6 +262,16 @@ recordings:
 - Recording: start recording when combat actually begins; keep through victory
   / quest-update scene; stop and delete any recording where combat/win scene
   is missing.
+- **Rest / spellcasting UI notes (2026-12-31):** Rest via the campfire icon in
+  the bottom-center action bar (approx `(595,742)` in 1366x768), opens Camp
+  dialog -> Rest button; consumes a Camping Supply and clears injuries/restores
+  per-rest spells. To cast: click the character portrait (bottom-left; keys
+  may not select reliably while paused), click a spell-level button (I-VI) in
+  the ability row, hover icons for tooltips, click the spell, then click the
+  target/ground and unpause briefly to execute. For Durance 1st-level list:
+  Armor of Faith `(196,610)`, Blessing `(260,610)`, Prayer Against Fear
+  `(388,610)`. Prayer Against Fear removes Sky Dragon's Terrified accuracy
+  penalty; focus attack by `select_all` + clicking the dragon.
 - **Never guess navigation; use a full map first (user request, 2026-12-31):**
   before moving the party, search the internet for the area's full map / route
   and determine the exact direction and waypoints from the current position.
@@ -270,6 +280,16 @@ recordings:
   location maps, Sorcerer's Place walkthrough maps, itemmaps.com,
   maps.tildrix.dev, and the in-game area map (`M`). Record the route/landmarks
   in `PROGRESS.md` before walking.
+- **If the in-game map/status differs from the online map, search more**
+  (user request, 2026-12-31): do not assume simply reaching the place is
+  enough. There is probably an action/trigger required (e.g., hammer and
+  chisel on the Northweald ridge boulder, quest/global flag, map visibility
+  unlock, NPC dialogue, scripted interaction). Verify the required condition
+  via web research and bridge globals/scriptevents before/while moving.
+  Note: the reference map is a static image (water may not be running/drawn
+  there while in-game water/waterfall animates) - match landmarks/coordinates,
+  not water animation; if the actual map state still differs, research further
+  and perform the required action.
 - **Northweald route note (2026-12-31):** full map `M57 - Northweald` downloaded
   to `C:\Users\kawai\AppData\Local\Temp\opencode\northweald-map.jpg` (gamepressure
   map_1219.jpg). Landmarks: M39 Oldsong entrance bottom-left; M58 Temple of

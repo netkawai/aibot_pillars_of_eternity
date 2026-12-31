@@ -58,8 +58,24 @@ session starts. Keep it updated at every major checkpoint.
   junction near Cwineth/ford (point 2), then forest path west/northwest and
   north to M58 stairs/ridge top-left. Do not guess navigation; use full map +
   in-game map (`M`) and record route before moving.
-- Bad Sky Dragon pre-battle recordings were stopped and deleted; no valid Sky
-  Dragon battle recording yet and no win yet.
+- **If in-game map/status differs from online map, search more and do the
+  required action** (e.g., hammer/chisel boulder at ridge, scripted
+  interaction `SI_Sky_Dragon_Ridge` / `Examinable_Hylea_North`, quest flag) -
+  reaching the location alone may not open the stairs/Temple of Hylea.
+- Bad Sky Dragon pre-battle recordings were stopped and deleted.
+- **Rested at Northweald camp** (`Northweald Rested`, `...18203684
+  Northweald.savegame`; camping supplies 6/4; campfire icon `(595,742)` ->
+  Camp -> Rest). Cleared injuries and restored spells. Ridge fight cleared
+  with rested party (focus attack helps); used Hammer and Chisel on boulder
+  again and entered Temple of Hylea normally; walked into
+  `Trigger_Dragon_Intro` (`b_Nest_Dragon_Intro=1`), chose attack option 4;
+  real Sky Dragon combat started (`b_Nest_Dragon_Support_Spawned=1`).
+  **Recording active:** `recordings/20261231-043738-sky-dragon-win.mp4`.
+- **Spellcasting UI:** select portrait, click spell-level button (I-VI),
+  hover icon for tooltip, click spell then target/ground, unpause briefly.
+  Durance 1st-level list: Armor of Faith `(196,610)`, Blessing `(260,610)`,
+  Prayer Against Fear `(388,610)`. Cast Prayer Against Fear at fight start;
+  focus attack via `select_all` + click dragon; use `heal_party` loop.
 - Anamenfath Bethwl conversation finished; `n_Twin_Elms_Access = 1` (free city
   access). Delemgan sisters Sîdha/Rîhenwn conversation finished: *The Assassin
   at Large* complete, **Council of Stars** stage 1, **Court of the Penitents**
