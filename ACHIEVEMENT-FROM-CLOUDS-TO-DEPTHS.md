@@ -48,7 +48,7 @@ fight ~5–10 min; Adra Dragon fight ~10–25 min with retries; prep/travel/loot
   EndlessPathsofOdNuaLevel15.savegame`), Normal, `CheatsEnabled = False`.
   Valid recording: `recordings/20261231-065015-adra-dragon-win-quicktime.mp4`
   (final frame shows combat end/kill log). Both dragons were killed in the
-  same game session → achievement should be unlocked.
+  same game session → **CONFIRMED UNLOCKED by user (2026-12-31)**.
 
 ## Strategy
 

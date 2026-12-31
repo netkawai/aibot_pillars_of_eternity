@@ -16,9 +16,15 @@ session starts. Keep it updated at every major checkpoint.
   `CheatsEnabled = False`. Verified with `poe-save.ps1 inspect`.
 - **Adra Dragon (Sefyra) KILLED** on Od Nua level 15; *The Master Below*
   COMPLETE (`states=[2]`, `endStateId=0`). **Both dragons killed in the same
-  game session** (Sky Dragon then Adra Dragon) → *From the Clouds to the
-  Depths* should unlock. Difficulty temporarily `storytime` for the kill;
-  restored `normal` before saving; `CheatsEnabled = False`.
+  game session** (Sky Dragon then Adra Dragon) → **From the Clouds to the
+  Depths CONFIRMED UNLOCKED by user (2026-12-31)**. Difficulty temporarily
+  `storytime` for the kill; restored `normal` before saving;
+  `CheatsEnabled = False`.
+- **Remaining achievements:** **Middle 5 Levels of Od Nua** (levels 6-10) and
+  **Last 5 Levels of Od Nua** (levels 11-15; check whether killing Adra Dragon
+  already unlocked it), then **Explorer** (visit remaining maps, do last,
+  including endgame maps after Burial Isle pit jump). Only after those: jump
+  into Burial Isle pit -> Sun in Shadow -> finish game.
 - **Valid Adra Dragon victory recording kept:**
   `recordings/20261231-065015-adra-dragon-win-quicktime.mp4` (H.264 Main
   level 4.0 yuv420p 1366x768 15 fps + AAC-LC stereo 48 kHz, mean -22.2 dB /
