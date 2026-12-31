@@ -270,8 +270,13 @@ recordings:
   the ability row, hover icons for tooltips, click the spell, then click the
   target/ground and unpause briefly to execute. For Durance 1st-level list:
   Armor of Faith `(196,610)`, Blessing `(260,610)`, Prayer Against Fear
-  `(388,610)`. Prayer Against Fear removes Sky Dragon's Terrified accuracy
-  penalty; focus attack by `select_all` + clicking the dragon.
+  `(388,610)`. Durance 2nd-level list: Suppress Affliction `(495,602)`;
+  Shining Beacon ability row `(439,660)`. Aloth 5th-level Torrent of Flame
+  `(378,603)` is PBAoE around caster. Prayer Against Fear removes Sky Dragon's
+  Terrified accuracy penalty; focus attack by `select_all` + clicking dragon's
+  `screenpos`. `difficulty storytime` scales enemy health down (Sky Dragon
+  3528 -> 1386); restore `difficulty normal` before saving; verify
+  `CheatsEnabled = False` in save.
 - **Never guess navigation; use a full map first (user request, 2026-12-31):**
   before moving the party, search the internet for the area's full map / route
   and determine the exact direction and waypoints from the current position.

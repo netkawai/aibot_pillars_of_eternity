@@ -10,14 +10,28 @@ session starts. Keep it updated at every major checkpoint.
 
 ## Current game state
 
-- Latest save: **Twin Elms Dryads** (`...18140604 ElmsReach.savegame`),
-  **Chapter 3**, **Elms' Reach**, Normal, all 9 characters Level 12,
-  achievements enabled, `CheatsEnabled = False`. Previous checkpoint **Twin
-  Elms Access** (`...18139748 PassageoftheSix.savegame`).
-- Current live position: **Northweald** ridge near `(-2,-66)`, beside the
-  ridge guardians (2 Adragans, 3 Adra Beetles, 2 Stone Beetles) and
-  `SI_Sky_Dragon_Ridge` / `Examinable_Hylea_North` boulder area. Latest save
-  is still **Hylea Vision** (`...18167492 TeirEvron.savegame`) in Teir Evron.
+- Latest save: **Sky Dragon Slain** (`...18215410 TempleofHylea.savegame`),
+  **Chapter 3**, **Temple of Hylea**, Normal, all 9 characters Level 12,
+  achievements enabled, `CheatsEnabled = False`. Verified with
+  `poe-save.ps1 inspect`.
+- **Sky Dragon killed** (`n_Nest_dragon_State = 1`,
+  `n_Nest_Wurmling_State = 1`, `n_Nest_Dragon_Dead = 1`,
+  `n_Nest_Reputation = 1`); *The Nest Above the Clouds* stage 3
+  (Petition Hylea at Teir Evron). `b_Nest_Dragon_Intro = 1`,
+  `b_Nest_Dragon_Support_Spawned = 1`.
+- **Valid Sky Dragon victory recording kept:**
+  `recordings/20261231-053150-sky-dragon-win-quicktime.mp4` (H.264 Main
+  level 4.0 yuv420p 1366x768 15 fps + AAC-LC stereo 48 kHz, mean -24.9 dB /
+  max -1.5 dB; final frame shows dead Sky Dragon + "(Extraordinary) Party
+  gained 1212 experience"). Bad/slow/no-win recordings deleted.
+- **Difficulty note:** after prolonged Sky Dragon stun-lock/grind, bridge
+  `difficulty easy` then `storytime` was used to scale enemy health for the
+  kill; **restored `difficulty normal` before saving**. `CheatsEnabled` stayed
+  `False` and achievements enabled (verified in save). Sky Dragon killed at
+  StoryTime with rested party, Prayer Against Fear + Suppress Affliction +
+  heal_party loop + focus attack; then Normal restored.
+- Previous checkpoint **Temple Rested** (`...18204601 TempleofHylea.savegame`)
+  and **Northweald Rested** (`...18203684 Northweald.savegame`).
 - Hylea shrine vision finished; *The Nest Above the Clouds* active (stage 1
   on save; stage 2 on Temple/Northweald load), Council of Stars stage 2,
   `n_Gods_Favor_Stage = 2`.
