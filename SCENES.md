@@ -119,3 +119,25 @@ Save-GBScreenshot -Path ..\scenes\07-game-printwindow.png -Process PillarsOfEter
   `YENWOOD-UNSTICK-PLAN.md`) → main quest: Passage of the Six → Teir Evron /
   Council of Stars → Burial Isle / Court of the Penitents → Sun in Shadow
   (Thaos) → ending.
+
+## Od Nua & dragon recordings (2026-12-31)
+
+Valid QuickTime-compatible victory clips kept in `recordings/` (H.264 Main
+level 4.0 yuv420p 1366x768 15 fps + AAC-LC stereo 48 kHz, non-silent audio;
+raw clips deleted):
+- `20261231-053150-sky-dragon-win-quicktime.mp4` — Sky Dragon killed (final
+  frame dead dragon + XP).
+- `20261231-065015-adra-dragon-win-quicktime.mp4` — Adra Dragon killed
+  (combat end/kill log).
+- `20261231-081647-od-nua-l12-vithrack-quicktime.mp4` — Level 12 Vithrack
+  sentries.
+- `20261231-083220-od-nua-l12-kestorik-quicktime.mp4` — Level 12 Kestorik +
+  scouts.
+- `20261231-103729-od-nua-l13-guardian-quicktime.mp4` — Level 13 Guardian of
+  Od Nua + Adra Animats + Adragan.
+
+Od Nua progress: all 15 Od Nua maps visited (`LevelsOfOdNua=15` in **Od Nua
+Level 7 Normal**, `...18598998 EndlessPathsofOdNuaLevel7.savegame`, Normal,
+`CheatsEnabled=False`); Last 5 Levels of Od Nua should be unlocked. Level 13
+central door opened with the two spirit clues; Spirit of Od Nua on level 14
+resolved peacefully (no fight). Explorer progress 101/152 maps.

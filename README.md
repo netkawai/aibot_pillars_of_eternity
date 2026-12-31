@@ -3,11 +3,12 @@
 Status (2026-12-31): game installed (Steam app 291650, base game only, build
 26435298); 2017-lineage save progressed to Chapter 3 with the requested
 6-person Level-12 party. **From the Clouds to the Depths unlocked** (Sky +
-Adra Dragon killed) and **Middle 5 Levels of Od Nua unlocked** (confirmed by
-user); **Last 5 Levels of Od Nua** remains (visit Od Nua levels 7, 9, 12, 13,
-14 to reach count 15), then **Explorer** last and the ending. See
-[`PROGRESS.md`](PROGRESS.md) for the current save/checkpoint and exact state.
-Gamebot engine + save editor + BepInEx plugin built; scenes recorded.
+Adra Dragon killed), **Middle 5 Levels of Od Nua unlocked** (confirmed by
+user), and **all 15 Od Nua maps visited** (`LevelsOfOdNua=15` in save **Od Nua
+Level 7 Normal**) — **Last 5 Levels of Od Nua** should now unlock. Remaining:
+**Explorer** (101/152 maps), then the ending. See [`PROGRESS.md`](PROGRESS.md)
+for the current save/checkpoint and exact state. Gamebot engine + save editor +
+BepInEx plugin built; scenes recorded.
 
 ## Documents
 

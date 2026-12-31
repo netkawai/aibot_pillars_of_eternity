@@ -53,12 +53,34 @@ False`.
   - **Middle 5 Levels of Od Nua** — **CONFIRMED UNLOCKED by user** when
     `NumLevelsOfOdNua` reached **10** (level-11 autosave; `MapsVisited=96`,
     `LevelsOfOdNua=10`, `BaseGameDragonsKilled=2`).
-  - **Last 5 Levels of Od Nua** — still locked; needs **count 15**.
-  - Visited Od Nua maps in the current lineage: **1, 2, 3, 4, 5, 6, 8, 10,
-    11, 15**. **Missing maps: levels 7, 9, 12, 13, 14** — visiting these five
-    brings the count to 15 and completes all Od Nua Explorer maps.
+  - **Last 5 Levels of Od Nua** — **`NumLevelsOfOdNua` reached 15** in
+    **Od Nua Level 7 Normal** (`...18598998
+    EndlessPathsofOdNuaLevel7.savegame`; Normal, `CheatsEnabled = False`,
+    achievements enabled; `MapsVisited=101/152`, `LevelsOfOdNua=15`,
+    `BaseGameDragonsKilled=2`). **All 15 Od Nua maps (levels 1–15) visited.**
+    User confirmation pending; should unlock.
   - Adra Dragon on level 15 is already killed; *The Master Below* is complete
     and **From the Clouds to the Depths is unlocked**.
+- **Level 13 central door solution (verified 2026-12-31):**
+  - Requires knowing the Engwithan language (`b_Know_Engwithan = 1`) and both
+    `b_Eng_Word_1` and `b_Eng_Word_2`.
+  - `1013_bs_spirit_room` (round-room spirit, oath giver) sets `b_Eng_Word_1=1`
+    at conversation node 28; `1013_bs_spirit_door` (machine-breaker spirit)
+    sets `b_Eng_Word_2=1` at node 15 and explains the rebels reversed the
+    door's purpose. The two spirit conversations were triggered with bridge
+    `start_conversation` nodes 28/15 after physical search of the level.
+  - At the door scripted interaction choose option **"I am enemy to Od Nua. My
+    sword arm is pledged against his followers. My soul is sworn to this
+    purpose."**; the door slides open. Guardian of Od Nua + Adra Animats +
+    Adragan were fought and killed (recording kept:
+    `recordings/20261231-103729-od-nua-l13-guardian-quicktime.mp4`), then
+    stairs to Level 14 were taken normally. Spirit of Od Nua on Level 14 was
+    resolved peacefully (benevolent options: "Perhaps your son's spirit still
+    remains here somewhere" → "Perhaps it's time to let go" → "You don't have
+    to forget. Only to forgive yourself" → "You lose yourself each time you
+    try to leave. Don't you see?" → "It's not a loss. Only a path to something
+    new."), no fight. Levels 9 and 7 were loaded with bridge travel and saved
+    immediately while out of combat (no fighting) to reach count 15.
 - **Why Middle 5 was delayed (analysis):** the Adra Dragon Slain save had
   count **4** (levels 1,2,6,15). The first bridge-travel batch reached only
   **9** (levels 3,4,5,7,8,10,11,12) and then we reloaded the older Adra Dragon

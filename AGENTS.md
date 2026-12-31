@@ -212,10 +212,14 @@ recordings:
    (the Adra Dragon kill on level 15 overlaps with step 1). Both are tracked in
    `ACHIEVEMENT-LAST-5-OD-NUA.md`. **Status (2026-12-31):** First 5 Levels was
    already unlocked; **Middle 5 CONFIRMED UNLOCKED by user** after
-   `NumLevelsOfOdNua` reached **10**; **Last 5 still needs
-   `NumLevelsOfOdNua >= 15`**. Missing Od Nua maps to visit: levels **7, 9,
-   12, 13, 14** (current count 10; these five bring it to 15 and also complete
-   the Od Nua Explorer maps).
+   `NumLevelsOfOdNua` reached **10**; **Last 5 reached `NumLevelsOfOdNua = 15`**
+   in save **Od Nua Level 7 Normal** (`...18598998`, MapsVisited=101/152,
+   LevelsOfOdNua=15, BaseGameDragonsKilled=2) — all Od Nua maps 1–15 visited;
+   user confirmation pending. Level 13 central door was opened with the two
+   spirit clues (`b_Eng_Word_1`/`b_Eng_Word_2`) and option "I am enemy to Od
+   Nua..."; Guardian of Od Nua defeated and recorded; Spirit of Od Nua on
+   level 14 peacefully resolved (no fight). Remaining achievement: Explorer
+   (101/152 maps, 51 missing).
    - **Od Nua achievement tracking lesson (verified in game assembly/save):**
      `AchievementTracker` state (`m_trackedAchievementStatCount`,
      `m_trackedUniqueValues`) is serialized in `MobileObjects.save` inside the
