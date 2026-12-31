@@ -38,7 +38,9 @@ fight ~5–10 min; Adra Dragon fight ~10–25 min with retries; prep/travel/loot
   quest plan.
 - **Progress (2026-12-31): Sky Dragon KILLED** at Temple of Hylea; saved as
   **Sky Dragon Slain** (`...18215410 TempleofHylea.savegame`), Normal,
-  `CheatsEnabled = False`. Valid recording:
+  `CheatsEnabled = False`; reported to Hylea -> **The Nest Above the Clouds
+  complete**, Hylea granted aid; saved **Hylea Favor** (`...18216187
+  TeirEvron.savegame`). Valid recording:
   `recordings/20261231-053150-sky-dragon-win-quicktime.mp4` (final frame shows
   dead dragon + XP). Remaining for this achievement: kill **Adra Dragon** on
   Od Nua level 15 in the same game session (do not restart game).

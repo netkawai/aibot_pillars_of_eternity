@@ -10,15 +10,20 @@ session starts. Keep it updated at every major checkpoint.
 
 ## Current game state
 
-- Latest save: **Sky Dragon Slain** (`...18215410 TempleofHylea.savegame`),
-  **Chapter 3**, **Temple of Hylea**, Normal, all 9 characters Level 12,
+- Latest save: **Hylea Favor** (`...18216187 TeirEvron.savegame`),
+  **Chapter 3**, **Teir Evron**, Normal, all 9 characters Level 12,
   achievements enabled, `CheatsEnabled = False`. Verified with
   `poe-save.ps1 inspect`.
 - **Sky Dragon killed** (`n_Nest_dragon_State = 1`,
   `n_Nest_Wurmling_State = 1`, `n_Nest_Dragon_Dead = 1`,
-  `n_Nest_Reputation = 1`); *The Nest Above the Clouds* stage 3
-  (Petition Hylea at Teir Evron). `b_Nest_Dragon_Intro = 1`,
+  `n_Nest_Reputation = 1`); **The Nest Above the Clouds COMPLETE**
+  (`states=[3]`, `n_Nest_quest_main = 4`). Reported to Hylea at Teir Evron;
+  **Hylea granted her aid** (souls on Burial Isle will bear the party safely
+  down the pit), `n_Gods_Favor_Stage = 3`; **Council of Stars** active state 3,
+  **Court of the Penitents** active state 1. `b_Nest_Dragon_Intro = 1`,
   `b_Nest_Dragon_Support_Spawned = 1`.
+- Previous checkpoint **Sky Dragon Slain** (`...18215410
+  TempleofHylea.savegame`).
 - **Valid Sky Dragon victory recording kept:**
   `recordings/20261231-053150-sky-dragon-win-quicktime.mp4` (H.264 Main
   level 4.0 yuv420p 1366x768 15 fps + AAC-LC stereo 48 kHz, mean -24.9 dB /
@@ -248,13 +253,18 @@ In progress:
 
 ## Immediate next actions
 
-1. Continue **The Assassin at Large** from Passage of the Six (Twin Elms):
-   seek the anamenfath, investigate Thaos leads, travel to Teir Evron /
-   Elms' Reach.
-2. Complete **Council of Stars** (earn gods' favor at Teir Evron), record any
-   major battles with video+audio (centered camera, whole party, keep through
-   victory scene).
-3. Complete **Court of the Penitents** (Burial Isle / Breith Eaman) and
-   **Memories of the Ancients** (Sun in Shadow; defeat Thaos).
-4. Reach the ending/credits, save final checkpoint, verify achievements
-   enabled / `CheatsEnabled = False`, update `PROGRESS.md` and docs.
+1. **Adra Dragon + Middle/Last 5 Od Nua:** travel to Caed Nua / Endless Paths;
+   clear levels 6-10 (Middle 5) and 11-15 (Last 5), kill Adra Dragon on level
+   15 (same session as Sky Dragon kill for *From the Clouds to the Depths*).
+   Remember normal travel/save-load fix; record major battles (win scene).
+2. **Explorer (last):** visit all remaining pre-endgame maps (148 total; no
+   cheating; bridge travel allowed while `CheatsEnabled = False`), including
+   Od Nua 3-15, Twin Elms/Oldsong/Elms' Reach interiors, Defiance Bay
+   quest-locked interiors, Dyrford/Gilded Vale/Raedric's Hold/wilderness,
+   Burial Isle (via Dorvahl in Oldsong).
+3. **Court of the Penitents / Sun in Shadow:** after all pre-endgame maps and
+   both dragons + Od Nua 5s are done, jump into Burial Isle pit (Hylea's aid
+   protects the party) -> Breith Eaman -> Sun in Shadow 1/2 (Explorer should
+   pop before final boss) -> defeat Thaos -> ending/credits.
+4. Save final checkpoint; verify `CheatsEnabled = False`, achievements enabled;
+   update `PROGRESS.md` and docs; commit/push.
