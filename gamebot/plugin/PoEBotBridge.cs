@@ -881,6 +881,16 @@ namespace PoEBot
                     return "{\"ok\":true,\"traveling\":true,\"scene\":" + Json.Str(targetScene) + ",\"area\":" + Json.Str(targetName) + "}";
                 }
 
+                case "start_conversation":
+                {
+                    if (a.Length < 2) throw new Exception("usage: start_conversation <file> [node]");
+                    if (ConversationManager.Instance == null) throw new Exception("conversation manager not available");
+                    string file = a[1];
+                    int node = a.Length > 2 ? int.Parse(a[2], CultureInfo.InvariantCulture) : 0;
+                    FlowChartPlayer p = ConversationManager.Instance.StartConversation(file, node, GameState.s_playerCharacter.gameObject, FlowChartPlayer.DisplayMode.Standard, false);
+                    return "{\"ok\":" + Json.Bool(p != null) + ",\"file\":" + Json.Str(file) + ",\"node\":" + node + "}";
+                }
+
                 case "focus_camera":
                 {
                     try
@@ -891,6 +901,88 @@ namespace PoEBot
                         return "{\"ok\":true}";
                     }
                     catch (Exception ex) { return "{\"ok\":false,\"error\":" + Json.Str(ex.Message) + "}"; }
+                }
+
+                case "scriptevents":
+                {
+                    string filter = a.Length > 1 ? a[1] : "";
+                    StringBuilder sb = new StringBuilder();
+                    sb.Append("{\"ok\":true,\"scriptevents\":[");
+                    bool first = true;
+                    Vector3 playerPos = Vector3.zero;
+                    if (GameState.s_playerCharacter != null) playerPos = GameState.s_playerCharacter.transform.position;
+                    UnityEngine.Object[] all = Resources.FindObjectsOfTypeAll(typeof(ScriptEvent));
+                    for (int i = 0; i < all.Length; i++)
+                    {
+                        ScriptEvent se = all[i] as ScriptEvent;
+                        if (se == null || !se.gameObject.scene.IsValid()) continue;
+                        if (se.Scripts == null) continue;
+                        for (int si = 0; si < se.Scripts.Count; si++)
+                        {
+                            ActionScript sc = se.Scripts[si];
+                            if (sc == null) continue;
+                            List<string> fns = new List<string>();
+                            List<string> parsList = new List<string>();
+                            if (sc.ScriptCalls != null && sc.ScriptCalls.Count > 0)
+                            {
+                                for (int ci = 0; ci < sc.ScriptCalls.Count; ci++)
+                                {
+                                    OEIScriptCallData call = sc.ScriptCalls[ci];
+                                    if (call == null) continue;
+                                    fns.Add(call.FullName ?? "");
+                                    StringBuilder cp = new StringBuilder();
+                                    if (call.Parameters != null)
+                                    {
+                                        for (int pi = 0; pi < call.Parameters.Count; pi++)
+                                        {
+                                            if (pi > 0) cp.Append("|");
+                                            cp.Append(call.Parameters[pi]);
+                                        }
+                                    }
+                                    parsList.Add(cp.ToString());
+                                }
+                            }
+                            else
+                            {
+                                fns.Add(sc.Function ?? "");
+                                StringBuilder par = new StringBuilder();
+                                if (sc.Parameters != null)
+                                {
+                                    for (int pi = 0; pi < sc.Parameters.Count; pi++)
+                                    {
+                                        if (pi > 0) par.Append("|");
+                                        par.Append(sc.Parameters[pi]);
+                                    }
+                                }
+                                parsList.Add(par.ToString());
+                            }
+                            for (int fi = 0; fi < fns.Count; fi++)
+                            {
+                                string fn = fns[fi];
+                                string pars = parsList[fi];
+                                string objName = se.gameObject.name;
+                                if (filter.Length > 0 &&
+                                    objName.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0 &&
+                                    fn.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0 &&
+                                    pars.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                                if (!first) sb.Append(",");
+                                first = false;
+                                Vector3 pos = se.transform.position;
+                                sb.Append("{\"objectName\":").Append(Json.Str(objName));
+                                sb.Append(",\"active\":").Append(Json.Bool(se.gameObject.activeInHierarchy));
+                                sb.Append(",\"eventType\":").Append(Json.Str(sc.eventType.ToString()));
+                                sb.Append(",\"function\":").Append(Json.Str(fn));
+                                sb.Append(",\"params\":").Append(Json.Str(pars));
+                                sb.Append(",\"x\":").Append(Json.Num(pos.x));
+                                sb.Append(",\"y\":").Append(Json.Num(pos.y));
+                                sb.Append(",\"z\":").Append(Json.Num(pos.z));
+                                sb.Append(",\"distance\":").Append(Json.Num(Vector3.Distance(playerPos, pos)));
+                                sb.Append("}");
+                            }
+                        }
+                    }
+                    sb.Append("]}");
+                    return sb.ToString();
                 }
 
                 case "usables":

@@ -45,7 +45,7 @@ if ($Action -eq 'Worker') {
     if ($AudioDevice) {
         $audioArgs = (' -f dshow -i "audio={0}" -af "loudnorm=I=-18:TP=-1.5:LRA=11" -c:a aac -profile:a aac_low -b:a 128k -ac 2 -ar 48000' -f $AudioDevice)
     }
-    $psi.Arguments = ('-y -hide_banner -loglevel warning -f gdigrab -framerate {0} -i "title={1}"{2} -c:v libx264 -preset veryfast -crf 23 -profile:v main -level:v 4.0 -pix_fmt yuv420p -tag:v avc1 -movflags +faststart "{3}"' -f $Fps, $Title, $audioArgs, $Output)
+    $psi.Arguments = ('-y -hide_banner -loglevel warning -filter_complex "ddagrab=output_idx=0:framerate={0},hwdownload,format=bgra,fps={0}"{1} -c:v h264_qsv -preset veryfast -global_quality 23 -profile:v main -pix_fmt nv12 -tag:v avc1 -fps_mode cfr -movflags +faststart "{2}"' -f $Fps, $audioArgs, $Output)
     $psi.UseShellExecute = $false
     $psi.CreateNoWindow = $true
     $psi.RedirectStandardInput = $true

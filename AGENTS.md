@@ -177,6 +177,22 @@ powershell -ExecutionPolicy Bypass -File .\levelup-all.ps1 -StartGame -Party "Ku
   single-character actions. Double-clicking Kusanagi's portrait is only for
   centering the camera, not for limiting who fights.
 
+## Battle recording content priority (user request, 2026-12-30)
+
+- **The last part of a battle / the winning moment is more important than the
+  beginning.** A recording that only shows pre-battle or early fighting is not
+  acceptable if the victory scene is missing.
+- Start recording when the battle actually begins: party characters are
+  engaged/fighting (enemy HP dropping, battle music/combat log active), not
+  while idle or before enemies engage.
+- Keep recording until **all enemies are defeated AND the victory/quest-update
+  screen or post-battle dialogue is shown**; do not stop right when combat
+  ends. Verify the final frames show the win/victory scene.
+- If a battle runs long, prefer recording the final phase (last enemies,
+  victory, quest update) over a long uneventful start; a short clip of the
+  winning phase is better than a long clip with no win scene.
+- Also delete recordings where the party died or characters are not visible.
+
 ## Context-reset progress rule (user request, 2026-12-30)
 
 - **"Clear the game" means reach the ending / credits** (finish all main

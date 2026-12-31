@@ -10,18 +10,21 @@ session starts. Keep it updated at every major checkpoint.
 
 ## Current game state
 
-- Active save: **Heritage Hill Complete** (`...17895160 TowerLevel3.savegame`)
-  then progressed further without saving after entering Crucible Keep.
-- Current live position: **Crucible Keep** (`AR_0207_First_Fires_Keep`),
-  inside the Keep, **Winds of Steel stage 3** (`n_Clyver_Quest_Stage = 3`,
-  `n_Aranroed_State = 4`), not in combat, game paused.
+- Latest save: **Act 2 Complete** (`...18135677 AedelwanBridge.savegame`),
+  **Chapter 3**, **Aedelwan Bridge**, Normal, all 9 characters Level 12,
+  achievements enabled, `CheatsEnabled = False`.
+- Current live position: **Passage of the Six** (`AR_1102_Hearthsong_Passage`),
+  Twin Elms/Hearthsong, Chapter 3, not in combat.
 - Useful recent checkpoints (in `%USERPROFILE%\Saved Games\Pillars of Eternity`):
   - `...17878221 Yenwood.savegame` — **Yenwood Cleared** (Yenwood battle won)
   - `...17895160 TowerLevel3.savegame` — **Heritage Hill Complete**
   - `...17895410 HadretHouse.savegame` — **Lady Webb Findings**
   - `...17900359 AnslgsCompass.savegame` — **Winds of Steel Ambush Cleared**
-  - `...17904485 AnslgsCompass.savegame` — **Winds of Steel Crew Met** (stage 3)
+  - `...17904485 AnslgsCompass.savegame` — **Winds of Steel Crew Met**
   - `...18087528 FirstFires.savegame` — **First Fires Arrived**
+  - `...18099077 CrucibleKeep.savegame` — **Winds of Steel Complete**
+  - `...18099423 HadretHouse.savegame` — **Invite Obtained**
+  - `...18135677 AedelwanBridge.savegame` — **Act 2 Complete** (current)
 - Party (all Level 12, ideal builds):
   - Active: **Kusanagi, Aloth, Durance, Grieving Mother, Sagani (+ Itumaak),
     Pallegina**
@@ -37,26 +40,25 @@ Completed:
 - **Undying Heritage** — completed: Heritage Hill Tower cleared, Aldhelm and
   Icantha spoken to, machine turned off (`n_HH_Quest_Stage = 6`,
   `b_HH_Critpath_Complete = 1`, `b_Tower_Off = 1`).
+- **Winds of Steel** — completed via the Crucible Knights path: Anslög's
+  Compass ambush won, rogue Forge Knights at Crucible Keep steps and interior
+  (groups 1–3) all defeated, Commander Clyver spoken to; chose no more forge
+  knight research; `b_Knights_Superfriend = 1`, rewards received
+  (Shame or Glory, Crucible Officer Armor, Second Skin).
+- **The Hermit of Hadret House** — completed: Lady Webb reported, invite from
+  Commander Clyver (`n_Faction_Palace_Invite = 1`, `n_Palace_Quest_Stage = 3`),
+  animancy hearing attended at Ducal Palace, Duc Aevar assassinated
+  (`b_Duc_Assassinated = 1`, `n_Palace_Quest_Stage = 5`), palace riots, Lady
+  Webb found dead, Watcher read her fading essence; end of Act 2 slideshow
+  dismissed. **Act 2 complete.**
 
 In progress:
-- **The Hermit of Hadret House** — stage 2 (**Get Invite**). Reported findings
-  to Lady Webb; she requires an invitation to the animancy hearings.
-- Pursuing **Crucible Knights** invitation:
-  - **Winds of Steel** active, **stage 3** ("Return to Crucible Keep").
-  - Started from Commander Clyver, delivered Vianna's research to Aranroed at
-    Anslög's Compass, won Padebald's 6-enemy ambush, talked Aranroed (stage 3).
-  - Returned to First Fires; defeated the rogue Forge Knight at the Crucible
-    Keep steps (won); entered Crucible Keep through the front door.
-  - **Blocker:** stage is still 3 and interior rogue Forge Knights are still
-    inactive. Need trigger stage 4 / clear interior rogue Forge Knights, then
-    talk to Commander Clyver (node 76/46 sets `b_Knights_Superfriend = 1`,
-    `n_Palace_Quest_Stage = 3`, gives invite and rewards).
-
-Next main-quest steps after Winds of Steel:
-- Return to Lady Webb, attend animancy hearing at Ducal Palace (end of Act 2,
-  *The Assassin at Large*), then Act 3/4: Twin Elms → Teir Evron → Council of
-  Stars → Burial Isle / Court of the Penitents → Sun in Shadow (Thaos) →
-  ending.
+- **The Assassin at Large** — active, stage 1 (Chapter 3, Passage of the Six,
+  Twin Elms/Hearthsong). `b_Knows_About_Thaos = 1`, `nConfront_Thaos_Stage = 0`.
+  Next: seek audience with the anamenfath / follow Thaos leads in Twin Elms
+  (Teir Evron / Elms' Reach), then **Council of Stars** (pray to gods at Teir
+  Evron), **Court of the Penitents** (Burial Isle pit / Breith Eaman),
+  **Memories of the Ancients** (Sun in Shadow, defeat Thaos) → ending/credits.
 
 ## Tooling / bridge notes
 
@@ -87,12 +89,30 @@ Next main-quest steps after Winds of Steel:
   Delete any recording where party died or characters not visible; keep only
   winning battles with audio + visible characters.
 - **QuickTime compatibility:** stop/finalize a recording before opening it
-  (in-progress MP4 is incomplete). `record-video.ps1` now uses H.264 Main
-  profile level 4.0 yuv420p + AAC-LC stereo 48 kHz + faststart; re-encode old
-  recordings if QuickTime rejects them.
-- Recordings folder (`recordings/`, gitignored) currently keeps only
-  `20261230-223042-winds-of-steel-forge-knights.mp4` (Forge Knight steps win).
-  Yenwood summary slideshow: `scenes/yenwood-battle-summary.mp4`.
+  (in-progress MP4 is incomplete). `record-video.ps1` now uses full-screen
+  `ddagrab` + H.264 QSV Main profile yuv420p + AAC-LC stereo 48 kHz +
+  faststart; `convert-video.ps1` can re-encode old clips with libx264 Main.
+- **Battle recording content priority:** the **last part / victory scene is
+  more important than the beginning**. Start recording when the party is
+  actually engaged (enemy HP dropping / battle music / combat log), and keep
+  recording through the last kill + victory / quest-updated screen. Do not
+  stop immediately when `inCombat` turns false; capture the win scene first.
+  Short winning-phase clips are preferred over long clips with no victory.
+- Recordings folder (`recordings/`, gitignored) currently keeps three
+  QuickTime-verified winning clips (H.264 Main level 4.0 yuv420p + AAC-LC
+  stereo 48 kHz + faststart):
+  - `20261230-223042-winds-of-steel-forge-knights-quicktime.mp4`
+  - `20261230-231225-winds-of-steel-rogue-knights-quicktime.mp4`
+  - `20261230-233037-winds-of-steel-rogue-knights-group3-quicktime.mp4`
+    (includes final victory / "Quest updated: Winds of Steel" frame)
+  User verified all three recordings. Yenwood summary slideshow:
+  `scenes/yenwood-battle-summary.mp4`.
+- `convert-video.ps1` re-encodes any old clip to QuickTime-compatible MP4.
+- `scriptevents <filter>` dumps scene ScriptEvent triggers/scripts (used to find
+  `Trigger_CK_Attack_Intro` for Winds of Steel stage 4);
+  `start_conversation <file> [node]` can start a conversation directly;
+  `world_travel <map>` uses the normal world-map transition (safer AI/navmesh
+  than direct `travel`).
 - `heal_party` is a bridge API convenience, not console cheat; no
   `CheatsEnabled`/achievement flag changes. For cheat-free death analysis see
   `PARTY-DEATH-ANALYSIS.md`.
@@ -110,11 +130,13 @@ Next main-quest steps after Winds of Steel:
 
 ## Immediate next actions
 
-1. Resolve Winds of Steel stage 3 → 4 trigger inside Crucible Keep (inspect
-   scene triggers/ScriptEvents if needed via a new bridge diagnostic command).
-2. Clear interior rogue Forge Knights, recording video+audio with camera
-   centered and whole party fighting.
-3. Talk to Commander Clyver, choose research ending option, verify
-   `b_Knights_Superfriend=1`, `n_Palace_Quest_Stage=3`, save new checkpoint.
-4. Return to Lady Webb → Ducal Palace hearing → continue all main quests to the
-   ending.
+1. Continue **The Assassin at Large** from Passage of the Six (Twin Elms):
+   seek the anamenfath, investigate Thaos leads, travel to Teir Evron /
+   Elms' Reach.
+2. Complete **Council of Stars** (earn gods' favor at Teir Evron), record any
+   major battles with video+audio (centered camera, whole party, keep through
+   victory scene).
+3. Complete **Court of the Penitents** (Burial Isle / Breith Eaman) and
+   **Memories of the Ancients** (Sun in Shadow; defeat Thaos).
+4. Reach the ending/credits, save final checkpoint, verify achievements
+   enabled / `CheatsEnabled = False`, update `PROGRESS.md` and docs.
