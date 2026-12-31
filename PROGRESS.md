@@ -23,10 +23,10 @@ session starts. Keep it updated at every major checkpoint.
   - **First 5 Levels of Od Nua — already unlocked** (user).
   - **Middle 5 Levels of Od Nua — CONFIRMED UNLOCKED by user (2026-12-31)**
     when `NumLevelsOfOdNua` reached **10** in the level-11 autosave.
-  - **Last 5 Levels of Od Nua — `NumLevelsOfOdNua` reached 15** in **Od Nua
-    Level 7 Normal** (`MapsVisited=101`, `LevelsOfOdNua=15`,
-    `BaseGameDragonsKilled=2`); all Od Nua maps 1–15 are now visited. User
-    confirmation pending; should unlock.
+  - **Last 5 Levels of Od Nua — CONFIRMED UNLOCKED by user around 11:24 AM
+    (2026-12-31)** after `NumLevelsOfOdNua` reached **15** in **Od Nua Level 7
+    Normal** (`MapsVisited=101`, `LevelsOfOdNua=15`, `BaseGameDragonsKilled=2`);
+    all Od Nua maps 1–15 are visited.
   - **Why Middle 5 was delayed (analysis):** the Adra Dragon Slain save had
     `NumLevelsOfOdNua = 4` (levels 1,2,6,15). The first bridge-travel batch
     reached only **9** and reloading the older Adra Dragon Slain save reset
@@ -313,21 +313,15 @@ In progress:
 
 ## Immediate next actions
 
-1. **Last 5 Od Nua:** finish current level-11 combat (Swamp Spore + Giant Dank
-   Spore; use `heal_party`/whole party, restore Normal), then reach the missing
-   Od Nua levels **7, 9, 12, 13, 14** via normal stairs/walking/world-map
-   transitions — do not bridge-teleport into enemy dungeons. Save a new
-   checkpoint after each new level; never load an older save (resets
-   `NumLevelsOfOdNua`). Reaching count 15 should unlock **Last 5 Levels of Od
-   Nua**. Record any major battle with video+audio (win scene).
-2. **Explorer (last):** visit all remaining pre-endgame maps (148 total; no
-   cheating; limit bridge travel in enemy/NPC interiors), including the five
-   missing Od Nua maps, Twin Elms/Oldsong/Elms' Reach interiors, Defiance Bay
-   quest-locked interiors, Dyrford/Gilded Vale/Raedric's Hold/wilderness,
-   Burial Isle (via Dorvahl in Oldsong).
-3. **Court of the Penitents / Sun in Shadow:** after all pre-endgame maps and
-   Last 5 Od Nua are done, jump into Burial Isle pit (Hylea's aid protects the
-   party) -> Breith Eaman -> Sun in Shadow 1/2 (Explorer should pop before final
-   boss) -> defeat Thaos -> ending/credits.
-4. Save final checkpoint; verify `CheatsEnabled = False`, achievements enabled;
+1. **Explorer (last achievement):** visit all remaining pre-endgame maps
+   (**101/152 visited, 51 missing**; all Od Nua 1–15 done). Prefer normal
+   doors/walking/world map; avoid bridge teleport into enemy/NPC interiors
+   where possible. Track `.lvl` entries from the save after each batch and
+   diff against the 152-map list. Do not jump into the Burial Isle pit until
+   all 148 pre-endgame maps are done.
+2. **Court of the Penitents / Sun in Shadow:** after all pre-endgame maps are
+   done, jump into Burial Isle pit (Hylea's aid protects the party) -> Breith
+   Eaman -> Sun in Shadow 1/2 (Explorer should pop before final boss) ->
+   defeat Thaos -> ending/credits.
+3. Save final checkpoint; verify `CheatsEnabled = False`, achievements enabled;
    update `PROGRESS.md` and docs; commit/push.

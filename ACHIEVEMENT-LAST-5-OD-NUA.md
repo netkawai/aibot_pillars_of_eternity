@@ -53,12 +53,12 @@ False`.
   - **Middle 5 Levels of Od Nua** — **CONFIRMED UNLOCKED by user** when
     `NumLevelsOfOdNua` reached **10** (level-11 autosave; `MapsVisited=96`,
     `LevelsOfOdNua=10`, `BaseGameDragonsKilled=2`).
-  - **Last 5 Levels of Od Nua** — **`NumLevelsOfOdNua` reached 15** in
-    **Od Nua Level 7 Normal** (`...18598998
-    EndlessPathsofOdNuaLevel7.savegame`; Normal, `CheatsEnabled = False`,
-    achievements enabled; `MapsVisited=101/152`, `LevelsOfOdNua=15`,
-    `BaseGameDragonsKilled=2`). **All 15 Od Nua maps (levels 1–15) visited.**
-    User confirmation pending; should unlock.
+  - **Last 5 Levels of Od Nua** — **CONFIRMED UNLOCKED by user around
+    11:24 AM (2026-12-31)** after `NumLevelsOfOdNua` reached **15** in **Od Nua
+    Level 7 Normal** (`...18598998 EndlessPathsofOdNuaLevel7.savegame`; Normal,
+    `CheatsEnabled = False`, achievements enabled; `MapsVisited=101/152`,
+    `LevelsOfOdNua=15`, `BaseGameDragonsKilled=2`). **All 15 Od Nua maps
+    (levels 1–15) visited.**
   - Adra Dragon on level 15 is already killed; *The Master Below* is complete
     and **From the Clouds to the Depths is unlocked**.
 - **Level 13 central door solution (verified 2026-12-31):**

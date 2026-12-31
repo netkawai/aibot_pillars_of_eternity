@@ -138,6 +138,7 @@ raw clips deleted):
 
 Od Nua progress: all 15 Od Nua maps visited (`LevelsOfOdNua=15` in **Od Nua
 Level 7 Normal**, `...18598998 EndlessPathsofOdNuaLevel7.savegame`, Normal,
-`CheatsEnabled=False`); Last 5 Levels of Od Nua should be unlocked. Level 13
-central door opened with the two spirit clues; Spirit of Od Nua on level 14
-resolved peacefully (no fight). Explorer progress 101/152 maps.
+`CheatsEnabled=False`); **Last 5 Levels of Od Nua confirmed unlocked by user
+around 11:24 AM (2026-12-31)**. Level 13 central door opened with the two
+spirit clues; Spirit of Od Nua on level 14 resolved peacefully (no fight).
+Explorer progress 101/152 maps.
