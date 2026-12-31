@@ -210,7 +210,26 @@ recordings:
 2. **Middle 5 Levels of Od Nua** — complete Endless Paths of Od Nua levels 6-10.
    **Last 5 Levels of Od Nua** — complete Endless Paths of Od Nua levels 11-15
    (the Adra Dragon kill on level 15 overlaps with step 1). Both are tracked in
-   `ACHIEVEMENT-LAST-5-OD-NUA.md`.
+   `ACHIEVEMENT-LAST-5-OD-NUA.md`. **Status (2026-12-31):** First 5 Levels was
+   already unlocked; **Middle 5 CONFIRMED UNLOCKED by user** after
+   `NumLevelsOfOdNua` reached **10**; **Last 5 still needs
+   `NumLevelsOfOdNua >= 15`**. Missing Od Nua maps to visit: levels **7, 9,
+   12, 13, 14** (current count 10; these five bring it to 15 and also complete
+   the Od Nua Explorer maps).
+   - **Od Nua achievement tracking lesson (verified in game assembly/save):**
+     `AchievementTracker` state (`m_trackedAchievementStatCount`,
+     `m_trackedUniqueValues`) is serialized in `MobileObjects.save` inside the
+     `.savegame`. Each Od Nua scene has an `OnLevelLoaded` ScriptEvent calling
+     `IncrementTrackedAchievementStat(NumLevelsOfOdNua)`; the count is saved
+     with the save/autosave. **Loading an older save resets the count to that
+     save's value** (it is not session-only), so do not reload an old save
+     while farming Od Nua levels; save/load the newest autosave or checkpoint
+     instead. The earlier failure was not a teleport-tracking failure: the
+     Adra Dragon save had count **4**, the first travel batch reached **9**,
+     and reloading the old save wiped it back to **4**; reaching **10** via
+     levels 3,4,5,8,10,11 unlocked Middle 5. Use
+     `gamebot/tools/read-achievement-stats.ps1` to inspect saved counts without
+     loading.
 3. **Explorer** — visit every map excluding The White March (152 required
    base-game maps). **Do this last**: the final four maps (Burial Isle, Breith
    Eaman, Sun in Shadow 1 & 2) are in the point-of-no-return endgame area, so
@@ -234,6 +253,18 @@ recordings:
 - **Limit bridge `teleport_party` / `travel` / `world_travel` and
   `start_conversation`.** The user is OK with taking time: travel normally
   through world map, doors, stairs and area transitions, and walk to triggers.
+- **Do NOT use bridge teleport/travel into dungeons or places with enemies/NPCs
+  when there is a high chance of the off-navmesh bug (user rule, 2026-12-31).**
+  Bridge travel into enemy dungeons (e.g. Od Nua levels) repeatedly left the
+  party off-navmesh: characters stood idle and did not fight even though
+  enemies were engaged at 0-9 m, and ground clicks/attack orders did not work.
+  Prefer normal stairs/walking/world-map transitions for dungeons and quest
+  interiors. If a shortcut was already used and the party is idle/off-mesh,
+  **load the newest autosave/checkpoint created after arriving** (not an older
+  save, which resets achievement stats) — this restores valid positions and
+  the party then fights normally. `save_new` + `load_save` of the new
+  checkpoint is the fallback when out of combat; `gather_party` alone did not
+  fix AI.
 - Bridge teleport/start_conversation can bypass area-transition setup and
   intro cutscenes, place the party off-navmesh (ground clicks stop working),
   and leave quest/battle triggers broken. Only use a bridge shortcut when

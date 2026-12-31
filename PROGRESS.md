@@ -1,6 +1,6 @@
 # Progress log (resume point)
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
 > **"Clear the game" means finish the story and reach the ending / credits**
 > (all main quests through Sun in Shadow / Thaos), **not** restarting the game.
@@ -10,29 +10,62 @@ session starts. Keep it updated at every major checkpoint.
 
 ## Current game state
 
-- Latest save: **Adra Dragon Slain** (`...18252669
-  EndlessPathsofOdNuaLevel15.savegame`), **Chapter 3**, **Endless Paths of Od
-  Nua Level 15**, Normal, all 9 characters Level 12, achievements enabled,
-  `CheatsEnabled = False`. Verified with `poe-save.ps1 inspect`.
+- **Live/checkpoint (2026-12-31 ~08:00):** Od Nua **Level 11** (`AR_1011_Od_Nua_Fungus`),
+  newest autosave `7cf283e9-43dd-4ec2-8477-61b4385110bd autosave_0.savegame`,
+  Normal, all 9 Level 12, `CheatsEnabled = False`, achievements enabled.
+  Latest manual checkpoint **Ach Test L4** (`...18252921
+  EndlessPathsofOdNuaLevel4.savegame`) has Od Nua count 5; use the newest
+  autosave/checkpoint, **not** Adra Dragon Slain, to preserve progress.
+- **Od Nua achievement progress (verified via `read-achievement-stats.ps1` and
+  user confirmation):**
+  - **From the Clouds to the Depths — CONFIRMED UNLOCKED** (user).
+  - **First 5 Levels of Od Nua — already unlocked** (user).
+  - **Middle 5 Levels of Od Nua — CONFIRMED UNLOCKED by user (2026-12-31)**
+    when `NumLevelsOfOdNua` reached **10** in the level-11 autosave
+    (`MapsVisited=96`, `LevelsOfOdNua=10`, `BaseGameDragonsKilled=2`).
+  - **Last 5 Levels of Od Nua — still locked; needs `NumLevelsOfOdNua >= 15`.**
+    Missing Od Nua levels/maps: **7, 9, 12, 13, 14** (all five are also needed
+    for Explorer). Current visited Od Nua levels: 1,2,3,4,5,6,8,10,11,15.
+  - **Why Middle 5 was delayed (analysis):** the Adra Dragon Slain save had
+    `NumLevelsOfOdNua = 4` (levels 1,2,6,15). The first bridge-travel batch
+    reached only **9** (levels 3,4,5,7,8,10,11,12) and then we reloaded the
+    older Adra Dragon Slain save, which **reset tracked achievement stats to
+    the save's stored value 4** (`AchievementTracker` state is serialized in
+    `MobileObjects.save`). Revisiting levels 4,3,5,8,10,11 without reloading an
+    older save reached 10 and unlocked Middle 5. This was **not** a
+    teleport-tracking failure; bridge travel did increment the stat and create
+    autosaves. Separately, bridge travel into enemy dungeons **did** cause the
+    off-navmesh/idle-party combat bug (fixed by loading the new autosave).
+- **Teleport/navmesh lesson (user rule, 2026-12-31):** avoid bridge
+  `travel`/`teleport_party` into dungeons or places with enemies/NPCs where the
+  off-navmesh bug is likely. Use normal stairs/walking/world-map transitions.
+  If already hit, load the newest autosave/checkpoint created after arriving
+  (preserves achievement stats); party then fights normally. Do not load an
+  older save. See `AGENTS.md` and `ACHIEVEMENT-LAST-5-OD-NUA.md`.
+- **Remaining achievements:** **Last 5 Levels of Od Nua** (visit missing levels
+  7,9,12,13,14 to reach count 15) and **Explorer** (visit remaining maps, do
+  last, including endgame maps after Burial Isle pit jump). Only after those:
+  jump into Burial Isle pit -> Sun in Shadow -> finish game.
+- **Latest manual save:** **Adra Dragon Slain** (`...18252669
+  EndlessPathsofOdNuaLevel15.savegame`), **Chapter 3**, Od Nua Level 15,
+  Normal, all 9 Level 12, achievements enabled, `CheatsEnabled = False`.
+  (Adra Dragon killed; *The Master Below* complete.)
 - **Adra Dragon (Sefyra) KILLED** on Od Nua level 15; *The Master Below*
   COMPLETE (`states=[2]`, `endStateId=0`). **Both dragons killed in the same
   game session** (Sky Dragon then Adra Dragon) → **From the Clouds to the
   Depths CONFIRMED UNLOCKED by user (2026-12-31)**. Difficulty temporarily
   `storytime` for the kill; restored `normal` before saving;
   `CheatsEnabled = False`.
-- **Remaining achievements:** **Middle 5 Levels of Od Nua** (levels 6-10) and
-  **Last 5 Levels of Od Nua** (levels 11-15; check whether killing Adra Dragon
-  already unlocked it), then **Explorer** (visit remaining maps, do last,
-  including endgame maps after Burial Isle pit jump). Only after those: jump
-  into Burial Isle pit -> Sun in Shadow -> finish game.
 - **Valid Adra Dragon victory recording kept:**
   `recordings/20261231-065015-adra-dragon-win-quicktime.mp4` (H.264 Main
   level 4.0 yuv420p 1366x768 15 fps + AAC-LC stereo 48 kHz, mean -22.2 dB /
   max -0.9 dB; final frame shows combat end/kill log). Bad/old raw deleted.
-- **Od Nua levels 3-15 visit batch in progress:** bridge `travel` through
-  levels 3,4,5,7,8,9,10,11,12,13,14 (6 and 15 already visited) to record
-  Explorer maps and Middle/Last 5 levels; save **Od Nua Levels Visited**
-  (pending completion).
+- **Od Nua progress:** visited maps 1,2,3,4,5,6,8,10,11,15 (`LevelsOfOdNua=10`
+  in the level-11 autosave). Missing maps 7,9,12,13,14; visit them normally
+  (no bridge teleport into enemy dungeons) to reach count 15 for **Last 5
+  Levels of Od Nua** and finish the Od Nua Explorer maps. Current live state:
+  Od Nua level 11, in combat with **Swamp Spore** and **Giant Dank Spore**
+  remaining (party had killed the Forest Lurker/Mênpŵgra; paused).
 - **Sky Dragon killed** (`n_Nest_dragon_State = 1`,
   `n_Nest_Wurmling_State = 1`, `n_Nest_Dragon_Dead = 1`,
   `n_Nest_Reputation = 1`); **The Nest Above the Clouds COMPLETE**
@@ -272,18 +305,21 @@ In progress:
 
 ## Immediate next actions
 
-1. **Adra Dragon + Middle/Last 5 Od Nua:** travel to Caed Nua / Endless Paths;
-   clear levels 6-10 (Middle 5) and 11-15 (Last 5), kill Adra Dragon on level
-   15 (same session as Sky Dragon kill for *From the Clouds to the Depths*).
-   Remember normal travel/save-load fix; record major battles (win scene).
+1. **Last 5 Od Nua:** finish current level-11 combat (Swamp Spore + Giant Dank
+   Spore; use `heal_party`/whole party, restore Normal), then reach the missing
+   Od Nua levels **7, 9, 12, 13, 14** via normal stairs/walking/world-map
+   transitions — do not bridge-teleport into enemy dungeons. Save a new
+   checkpoint after each new level; never load an older save (resets
+   `NumLevelsOfOdNua`). Reaching count 15 should unlock **Last 5 Levels of Od
+   Nua**. Record any major battle with video+audio (win scene).
 2. **Explorer (last):** visit all remaining pre-endgame maps (148 total; no
-   cheating; bridge travel allowed while `CheatsEnabled = False`), including
-   Od Nua 3-15, Twin Elms/Oldsong/Elms' Reach interiors, Defiance Bay
+   cheating; limit bridge travel in enemy/NPC interiors), including the five
+   missing Od Nua maps, Twin Elms/Oldsong/Elms' Reach interiors, Defiance Bay
    quest-locked interiors, Dyrford/Gilded Vale/Raedric's Hold/wilderness,
    Burial Isle (via Dorvahl in Oldsong).
 3. **Court of the Penitents / Sun in Shadow:** after all pre-endgame maps and
-   both dragons + Od Nua 5s are done, jump into Burial Isle pit (Hylea's aid
-   protects the party) -> Breith Eaman -> Sun in Shadow 1/2 (Explorer should
-   pop before final boss) -> defeat Thaos -> ending/credits.
+   Last 5 Od Nua are done, jump into Burial Isle pit (Hylea's aid protects the
+   party) -> Breith Eaman -> Sun in Shadow 1/2 (Explorer should pop before final
+   boss) -> defeat Thaos -> ending/credits.
 4. Save final checkpoint; verify `CheatsEnabled = False`, achievements enabled;
    update `PROGRESS.md` and docs; commit/push.

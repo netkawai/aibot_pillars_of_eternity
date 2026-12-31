@@ -1,11 +1,13 @@
 # Pillars of Eternity — save data, gamebot & progress notes
 
-Status (2026-12-30): game installed (Steam app 291650, base game only, build
-26435298); **The Battle of Yenwood Field cleared** in the 2017-lineage save
-with the requested 6-person level-12 party, saved as **"Yenwood Cleared"**
-(`... 17878221 Yenwood.savegame`, Normal); all 9 characters are Level 12 with
-ideal builds; gamebot engine + save editor + BepInEx plugin built; game
-launched and scenes recorded.
+Status (2026-12-31): game installed (Steam app 291650, base game only, build
+26435298); 2017-lineage save progressed to Chapter 3 with the requested
+6-person Level-12 party. **From the Clouds to the Depths unlocked** (Sky +
+Adra Dragon killed) and **Middle 5 Levels of Od Nua unlocked** (confirmed by
+user); **Last 5 Levels of Od Nua** remains (visit Od Nua levels 7, 9, 12, 13,
+14 to reach count 15), then **Explorer** last and the ending. See
+[`PROGRESS.md`](PROGRESS.md) for the current save/checkpoint and exact state.
+Gamebot engine + save editor + BepInEx plugin built; scenes recorded.
 
 ## Documents
 

@@ -35,10 +35,46 @@ False`.
   - **Last 5 = levels 11–15:** `AR_1011_Od_Nua_Fungus` (11),
     `AR_1012_Od_Nua_Vithrak` (12), `AR_1013_Od_Nua_Banshees` (13),
     `AR_1014_Od_Nua_Tomb` (14), `AR_1015_Od_Nua_Dragon` (15).
-- Current save has only levels 1–2 visited; levels 3–15 are unvisited. Access
-  lower levels normally by clearing down from Caed Nua dungeons (Seals of the
-  Endless Paths are on levels 4 and 6; Master Staircase lets you return between
-  cleared levels).
+- **Verified tracking mechanics (2026-12-31, game assembly + save):**
+  - The game tracks `AchievementTracker/TrackedAchievementStat.NumLevelsOfOdNua`
+    (stat index 23). Each Od Nua scene has an `OnLevelLoaded` ScriptEvent that
+    calls `IncrementTrackedAchievementStat(TrackedAchievementStat)` with
+    parameter `NumLevelsOfOdNua`.
+  - The tracked counts and unique map list are serialized in
+    `MobileObjects.save` inside the `.savegame`. **Loading an older save resets
+    the count to that save's stored value**, even in the same game session.
+  - Thresholds: **First 5 = count 5**, **Middle 5 = count 10**, **Last 5 =
+    count 15**.
+  - `gamebot/tools/read-achievement-stats.ps1` reads `MapsVisited`,
+    `LevelsOfOdNua`, and `BaseGameDragonsKilled` from a save without loading
+    it; `poe-save.ps1 inspect` verifies `CheatsEnabled = False`.
+- **Current progress (2026-12-31):**
+  - **First 5 Levels of Od Nua** — already unlocked (user).
+  - **Middle 5 Levels of Od Nua** — **CONFIRMED UNLOCKED by user** when
+    `NumLevelsOfOdNua` reached **10** (level-11 autosave; `MapsVisited=96`,
+    `LevelsOfOdNua=10`, `BaseGameDragonsKilled=2`).
+  - **Last 5 Levels of Od Nua** — still locked; needs **count 15**.
+  - Visited Od Nua maps in the current lineage: **1, 2, 3, 4, 5, 6, 8, 10,
+    11, 15**. **Missing maps: levels 7, 9, 12, 13, 14** — visiting these five
+    brings the count to 15 and completes all Od Nua Explorer maps.
+  - Adra Dragon on level 15 is already killed; *The Master Below* is complete
+    and **From the Clouds to the Depths is unlocked**.
+- **Why Middle 5 was delayed (analysis):** the Adra Dragon Slain save had
+  count **4** (levels 1,2,6,15). The first bridge-travel batch reached only
+  **9** (levels 3,4,5,7,8,10,11,12) and then we reloaded the older Adra Dragon
+  Slain save to retry the dragon/leave combat, which **reset the tracked count
+  back to 4**. The stat was not broken by teleport: bridge travel did load
+  scenes and increment it, and autosaves recorded the new value. Revisiting
+  levels 4,3,5,8,10,11 without loading an older save reached 10 and unlocked
+  Middle 5.
+- **Teleport/navmesh rule (user, 2026-12-31):** do **not** use bridge
+  `travel`/`teleport_party` into dungeons or places with enemies/NPCs where the
+  off-navmesh bug is likely; use normal stairs/walking/world-map transitions.
+  When bridge travel was used, the party sometimes stood idle while enemies
+  were engaged at 0–9 m and did not fight. Fix: load the **newest autosave or
+  checkpoint created after arriving** (preserves achievement stats and
+  restores valid positions); do not load an older save. `save_new` + `load_save`
+  of the new checkpoint is the out-of-combat fallback.
 - Must progress through/complete levels 6–10 (Middle 5) and levels 11–14, then
   clear level 15. Killing the **Adra Dragon (Sefyra)** completes *The Master
   Below* and also counts toward *From the Clouds to the Depths*.
@@ -73,9 +109,16 @@ after each cleared level.
   blade component, clear the level.
 - **Level 10 (Experiments):** clear the animat/adra experiment encounters;
   continue down the Master Staircase to level 11.
-- With shortcuts allowed, `travel`/`world_travel` can load each level directly
-  and `heal_party` can sustain the party between encounters; still kill key
-  blockers/encounters and use the stairs/exit to complete each level.
+- **Navigation:** do not use bridge `travel`/`teleport_party` into enemy
+  dungeons (see teleport/navmesh rule above). Walk normally via stairs/doors;
+  Fast Mode `D` auto-disables in combat and must be re-enabled after battles.
+  If the party is idle/off-mesh after any shortcut, load the newest
+  autosave/checkpoint created after arriving to restore valid positions.
+- `heal_party` can sustain the party between encounters; still fight real
+  battles with the whole party, use pause/buffs/potions/scrolls, and restore
+  `difficulty normal` before saving. For achievement tracking, the key is
+  visiting each of the 15 Od Nua levels without reloading an older save
+  (current count 10; missing 7,9,12,13,14).
 
 ### Last 5 Levels (11–15)
 - **Level 11 (Fungi and Thorns):** Watch for high-level traps; bring Mechanics
